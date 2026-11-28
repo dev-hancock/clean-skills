@@ -16,7 +16,7 @@
 - Minimise hidden side effects. Surface significant mutations/IO in names, structure or interfaces. A command may change state; a query should not unexpectedly mutate it.
 - Prefer cohesive arguments; a named command/value object is justified for parameters that form a real concept, not merely to hide a long signature. Avoid output parameters when returning a result is clearer.
 - Prefer early returns when they simplify branching. Avoid duplicated branches, deep nesting, unexplained `break`/`continue`, and dense LINQ that hides material work.
-- Abstract a subroutine only if it names a real concept, removes consequential duplication or improves comprehension. One-line wrappers often obscure reading order.
+- Extract a cohesive subroutine when it names a meaningful decision or operation, removes consequential duplication or improves comprehension. A single caller or short body is not a reason to avoid extraction; avoid forwarding wrappers that merely rename already-clear operations.
 - Use enums/domain types for boolean flags selecting independently named operations, but don't ban every boolean: `includeArchived` can be legitimate when the meaning is obvious.
 - Keep branch cases exhaustive where correctness requires it. Pattern-matching or polymorphism is a means, not a requirement.
 - Avoid magic domain limits, units and time values. Use named concepts/units where mixing them would be harmful; don't wrap `0` or `1` without a reason.

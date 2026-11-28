@@ -25,18 +25,18 @@ The default templates live at `../templates/work-items/plan.md` and `../template
 
 ## Kanban states
 
-`Backlog → Ready → In Progress → In Review → Done`. `Blocked` is a temporary hold that records a concrete blocker and previous state. State is recorded **only** in `status.md`; do not duplicate in each work item. `Ready` requires owner-agreed requirements, complete prerequisite items and a reviewed, implementable work-item design. `In Review` means Engineer's code/tests/evidence are ready for QA. `Done` means QA passed and the last evidence was recorded.
+`Backlog → Ready → In Progress → In Review → Done`. `Blocked` is a temporary hold that records a concrete blocker and previous state. State is recorded **only** in `status.md`; do not duplicate in each work item. `Ready` requires owner-agreed requirements, complete prerequisite items and a reviewed, implementable work-item design. `In Review` means Engineer's code/tests/evidence are ready for Reviewer and QA. `Done` means both required independent roles passed and the last evidence was recorded.
 
 ## Frozen completion and change requests
 
-1. When QA passes, finalise delivery evidence *while item is still open*. Move once to `work-items/done/<area>/`, preserve the filename and content, then remove its active row from `status.md` (optional short recent-completions pointer).
+1. When the combined quality gate passes, finalise delivery evidence *while item is still open*. Move once to `work-items/done/<area>/`, preserve the filename and content, then remove its active row from `status.md` (optional short recent-completions pointer).
 2. Never edit archived content, including status fields, cross-references and acceptance text. Git history is the audit record.
 3. If a delivered contract changes, Analyst revises its living specification and identifies the changed criteria. Architect creates a **new** `change-request` work item referencing the old ID, specification baseline/change and migration/regression impact. Never reopen, modify or replace the archived work item.
 4. An error in an archived item is corrected by an explicit new erratum/change work item or accompanying Git history, not silent modification.
 
 ## Review boundaries
 
-Use independent review where it establishes meaningful confidence in an agreed outcome.
+Use independent review as the quality gate for Lead-coordinated implementation. Apply [quality gate](quality-gate.md), [review perspectives](review-perspectives.md) and [review resolution](review-resolution.md) for independent context, finding dispositions, targeted reassessment and bounded convergence. Keep evidence and finding identities in the open item, not a new tracking file.
 
 - Review cohesive implementation increments against their acceptance criteria and affected guarantees.
 - Independently challenge significant architectural designs and uncertain requirements. Do not require architectural approval for ordinary implementation decisions.

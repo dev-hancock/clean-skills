@@ -14,3 +14,7 @@ Use a small Mermaid component, interaction or state diagram when it communicates
 
 
 Use [architecture](../../clean-architecture/SKILL.md) and [implementation design](../../clean-design/SKILL.md) selectively. Engineer challenges material assumptions before Ready; resolve evidence-backed objections. Do not require an independent agent or formal item for a small direct task.
+
+## Zoom out before detailing
+
+State the root problem, existing capability and simplest viable approach. Verify reuse candidates by targeted code search before recommending new infrastructure. Compare meaningful alternatives against real constraints; distinguish a genuine invariant from an assumed trade-off. State secondary costs of a proposed pattern. Do not manufacture alternatives or design for hypothetical scale. Resolve consequential architectural, public contract, migration and failure-policy decisions before readiness; routine implementation decisions belong to Engineer.

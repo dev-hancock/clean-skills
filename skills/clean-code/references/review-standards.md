@@ -118,10 +118,10 @@ Review is read-only. Do not require a report file.
 
 ## Review guidance
 
-Use [review gates](review-gates.md) as the engineering assessment foundation.
+For independent review, use the active role’s explicit reading list. The [review gates](review-gates.md) provide additional diagnostic detail when a concrete concern warrants it; they are not an extra mandatory pass.
 
 Use the [principles catalogue](principles/index.md) for applicable heuristic meanings, exclusions and evidence requirements. Open the known family directly; use the index only for lookup.
 
-The [review procedure](../../clean-workflow/commands/review.md) owns scope, permissions, ordering and report format.
+The active role’s contract owns scope, permissions and assessment order. The [review playbook](../../clean-workflow/commands/review.md) is available for explicit workflow requests; no additional procedure or report template is required for an ordinary local review.
 
 The active delivery process owns approval, correction and reassessment coordination.

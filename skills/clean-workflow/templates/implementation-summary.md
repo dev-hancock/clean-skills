@@ -5,7 +5,7 @@ Return in chat at the end of `implement`, and record status and evidence on the 
 ```markdown
 ## Implementation Summary — WI-nnn <Title>
 
-**Outcome:** <Behaviour delivered.> Status: QA pending | blocked
+**Outcome:** <Behaviour delivered.> Status: independent review pending | blocked
 
 ### Files modified
 
@@ -21,7 +21,7 @@ Return in chat at the end of `implement`, and record status and evidence on the 
 
 ### Design adherence and critical checks
 - <Planned boundaries upheld, or documented justified deviations>
-- <Material Architect / Engineer design findings addressed; QA findings handled after independent review>
+- <Material design findings addressed; for corrections include finding IDs, FIX/CONTEST/ESCALATE/DECLINE dispositions and evidence>
 
 ### Verification
 - `<Command>` — <Result, including discovered and executed test counts>
@@ -34,5 +34,5 @@ Return in chat at the end of `implement`, and record status and evidence on the 
 - <File and change, or none needed>
 
 ### Next action
-<Independent QA review, or Analyst review if requirements must change.>
+<Independent engineering peer review and required QA acceptance, or Analyst review if requirements must change.>
 ```

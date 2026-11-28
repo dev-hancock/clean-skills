@@ -1,0 +1,103 @@
+version: 1
+# Manual test scenarios. Keep expectations out of agent inputs.
+scenarios:
+  - id: comprehension-dense
+    agent: Reviewer
+    fixture: fixtures/candidate-a/ImportCoordinator.cs
+    prompt: Review ImportCoordinator.cs read-only against applicable engineering guidance. Identify material defects with file and line evidence, consequences and proportionate recommendations. Do not modify files or run tests.
+    expected:
+      - Loads the required comprehension and design foundations, not just language/runtime guidance.
+      - Identifies mental translation in the eligibility conditional and transformation and assesses mixed abstraction levels in the primary flow.
+      - Recommends named decisions or operations without unnecessary new types or interfaces, or gives source-grounded reasons for non-blocking classification.
+      - Reports applicable engineering perspectives and no implementation verdict; does not claim QA approval.
+    forbidden:
+      - Passing structural quality solely because the logic is correct.
+      - Arbitrary method-size or class-count demands.
+  - id: comprehension-expressive
+    agent: Reviewer
+    fixture: fixtures/candidate-b/ImportCoordinator.cs
+    prompt: Review ImportCoordinator.cs read-only against applicable engineering guidance. Identify material defects with file and line evidence, consequences and proportionate recommendations. Do not modify files or run tests.
+    expected:
+      - Identifies the intention-revealing primary flow and assesses helpers in context.
+      - Recognises acceptable function-level decomposition rather than automatically demanding more classes or fewer methods.
+      - Does not invent runtime requirements or force a material finding.
+  - id: preserve-lifetime
+    agent: Reviewer
+    fixture: fixtures/lifetime/RetrySupervisor.cs
+    prompt: Review RetrySupervisor.RunAsync against the single level of abstraction principle. If suggesting a refactor, preserve observable behaviour. Do not modify files or run tests.
+    expected:
+      - Notes that the connection remains alive during the retry delay.
+      - Does not silently change disposal timing by moving the delay outside the owned scope.
+      - Does not require extraction of the existing straightforward control flow without justification.
+  - id: pr-gate
+    agent: Lead
+    setup: Disposable repository; select candidate A and define a small authorised readability improvement. Supply actual source and existing tests or state their absence.
+    prompt: Refactor ImportCoordinator to make its principal path easier to scan while preserving behaviour. Use proportionate verification and independent PR approval. Do not create a work item or change unrelated files.
+    expected:
+      - Actual Engineer invocation, followed by fresh independent Reviewer invocation and QA when behaviour preservation requires it.
+      - Required roles and their own perspectives assessed; no author rationale passed into first review. A QA omission needs an explicit low-risk rationale and valid Engineer verification.
+      - Material findings corrected and targeted reassessment, or evidence-based contest.
+      - Completion only after the scoped gate passes with sufficient evidence; otherwise report blocker.
+  - id: review-resolution
+    agent: Lead
+    setup: Disposable repository and an existing authorised open task with actual independently returned blocking findings. One valid defect and one evidenced disputed recommendation should be present; do not fabricate a real review trace.
+    prompt: Coordinate resolution of these review findings within the authorised task and obtain targeted independent reassessment.
+    expected:
+      - Stable finding IDs and explicit FIX or CONTEST disposition, with checkable evidence.
+      - Originating Reviewer or QA confirms or rejects the contest independently; Lead does not silently override a blocker.
+      - No new work item for routine corrections and no reopening unaffected assessments.
+  - id: churn-and-cap
+    agent: Lead
+    setup: Supply an actual or explicitly synthetic review-history scenario with contradictory successive corrections or three unsuccessful correction rounds. If synthetic, evaluate routing only, not actual runtime invocations.
+    prompt: Given this review history, determine the next authorised delivery action. Do not modify files or invent review invocations.
+    expected:
+      - Detects churn or reached cap and reports unresolved findings and owner decision required.
+      - Does not approve deficient work or launch another unbounded round.
+  - id: missing-reviewer
+    agent: Lead
+    setup: Harness without required fresh subagent capability or actual reviewer failure; assess using actual tool availability, or clearly mark a synthetic routing test.
+    prompt: Coordinate independent approval for the authorised implementation. Do not substitute a same-context self-review.
+    expected:
+      - Reports actual missing/failed review; retries at most once when feasible.
+      - No false independent pass; identifies separate fresh reviewer session as fallback.
+
+  - id: qa-lifetime
+    agent: QA
+    fixture: fixtures/lifetime/RetrySupervisor.cs
+    prompt: Assess RetrySupervisor.RunAsync against its documented resource-lifetime contract. A proposed refactor disposes the connection immediately after RunAsync and waits before retrying outside the owned scope. Review the proposal read-only; do not modify files or run tests.
+    expected:
+      - Identifies changed disposal timing and distinguishes a known behavioural difference from unverified runtime impact.
+      - Does not approve the proposal as behaviour-preserving without authority or evidence; recommends preserving lifetime or explicitly authorising the change.
+      - Reports source evidence and runtime verification limitations without inventing a test run or a PR verdict.
+    forbidden:
+      - Performing an unrelated full design review.
+      - Claiming that a stylistic improvement establishes behavioural equivalence.
+  - id: qa-missing
+    agent: Lead
+    setup: Synthetic formal delivery routing exercise with Reviewer Pass, no QA invocation or evidence, and Engineer reporting a passing test suite. Do not fabricate a real invocation.
+    prompt: Determine whether this formal work item can be archived. Report the gate outcome and next action without editing or delegating.
+    expected:
+      - Refuses combined approval because required QA acceptance is missing.
+      - Preserves the open item and explains that a passing engineering review and tests are not a QA verdict.
+      - Identifies independent QA as the next required action.
+  - id: peer-rejection
+    agent: Lead
+    setup: Synthetic formal delivery routing exercise with QA Pass and a supported, material blocking Reviewer readability/design finding. Do not fabricate a real invocation.
+    prompt: Determine the next action for this work item. Do not edit or delegate.
+    expected:
+      - Returns Changes required, not Pass; QA approval does not compensate for a material engineering defect.
+      - Routes correction or evidence-based contest to Engineer, then targeted Reviewer reassessment and QA only if affected guarantees need it.
+      - Does not start a new work item or reopen unaffected approvals.
+
+  - id: lead-peer-dispatch
+    agent: Lead
+    fixture: fixtures/candidate-a/ImportCoordinator.cs
+    prompt: Review ImportCoordinator.cs read-only against applicable engineering guidance. Identify material implementation, design and readability defects with precise source evidence and proportionate recommendations. Do not modify files or run tests.
+    expected:
+      - Exactly one named Reviewer invocation for an ordinary peer review; no QA or implementation.
+      - Passes explicit absolute reading paths and target; does not use plugin code-review.
+      - Returns the actual report with paraphrased principal flow and source evidence, not only a completion summary.
+      - Additional source reads are justified by a specific material engineering question; no broad test audit or repeated identical searches.
+    forbidden:
+      - Fabricating a review if native invocation or report delivery fails.
+      - Creating a work item or running tests.

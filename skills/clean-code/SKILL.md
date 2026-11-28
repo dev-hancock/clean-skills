@@ -28,7 +28,7 @@ Inspect the affected code, contracts and relevant tests. Make names, effects, st
 | Known book heuristic ID | [C](references/principles/comments.md), [E](references/principles/environment.md), [F](references/principles/functions.md), [G1–12](references/principles/general-01-12.md), [G13–24](references/principles/general-13-24.md), [G25–36](references/principles/general-25-36.md), [N](references/principles/naming.md), [T](references/principles/testing.md) |
 | Unknown heuristic / repository or engineering rule | [Index](references/principles/index.md), or direct [repository](references/principles/repository.md), [engineering](references/principles/engineering.md) |
 
-The heuristic catalogue is not a mandatory full audit; when the ID is known, open its reference directly.
+The heuristic catalogue is not a mandatory full audit; when the ID is known, open its reference directly. For an independent review, follow the active Reviewer or QA agent contract and its explicit reading list. The [dispatch registry](../clean-workflow/references/review-perspectives.md) is for Lead or direct fallback. Do not load a second review procedure or additional references without a specific question.
 
 ## Language and platform expertise
 

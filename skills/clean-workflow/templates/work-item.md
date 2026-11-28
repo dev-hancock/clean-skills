@@ -32,6 +32,9 @@
 - **Changed files:** <actual paths>
 - **Design deviations:** <reasons, scope of approval, or none>
 - **Verification:** <actual commands, results and limitations>
-- **QA verdict:** <Pass with evidence, Changes required, or Blocked>
+- **Reviewer verdict:** <Engineering Pass / Changes required / Blocked, assessment and actual invocation>
+- **QA verdict:** <Behavioural Pass / Changes required / Blocked, criterion evidence and actual invocation>
+- **Combined gate:** <Lead decision, baseline and remaining blockers>
+- **Review resolution:** <Stable finding IDs, dispositions, evidence, correction round count and unresolved blockers; none if clean first pass>
 
 Status belongs in `work-items/status.md`, not this file. `Done` items are moved to `work-items/done/<area>/` and frozen; never rewrite them for later change requests.
