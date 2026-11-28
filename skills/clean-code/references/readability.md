@@ -29,6 +29,40 @@
 - Do not optimise for minimum lines, arbitrary nesting limits or maximum method count. Extract only operations that communicate a real concept; preserve straightforward local control flow and avoid pass-through helpers.
 - Preserve evaluation order, short-circuiting, effects, failure behaviour and collection semantics when restructuring existing expressions. Use the applicable language skill for idiomatic techniques and runtime-specific risks.
 
+## Reading flow and intention-revealing expressions
+
+Code should communicate its intention without requiring the reader to reconstruct it from implementation details.
+
+Optimise for comprehension and scan-readability, not minimum line count, minimum method count or avoidance of private methods.
+
+- Make the primary execution path readable as a sequence of meaningful decisions and operations.
+- Encapsulate non-trivial conditionals behind intention-revealing predicates.
+- Name meaningful intermediate concepts rather than requiring readers to interpret compound expressions, nested calls or implementation-specific values.
+- Separate what an operation accomplishes from how it accomplishes it.
+- Use cohesive private methods to hide implementation mechanics at lower levels of abstraction.
+- Prefer straightforward control flow and guard clauses over deeply nested blocks where behaviour permits.
+- Keep simple, immediately understandable expressions inline.
+
+A private method does not require multiple callers to justify its existence. Naming a meaningful decision, transformation or operation is sufficient when doing so improves comprehension.
+
+Do not confuse intention-revealing method extraction with architectural indirection, speculative abstraction or unnecessary extensibility.
+
+For example:
+
+- Prefer a named predicate over a compound conditional that requires interpretation of multiple technical conditions.
+- Prefer a named operation over inline construction, configuration and validation mechanics within an orchestration function.
+- Prefer a named recovery operation over nested state mutation, cleanup and signalling details.
+
+A reader should be able to understand the normal execution path without inspecting every supporting implementation.
+
+Supporting methods should reveal the next level of detail when the reader needs it.
+
+Preserve evaluation order, side effects, atomicity, resource ownership and failure semantics when introducing these abstractions.
+
+Do not extract trivial expressions or create forwarding methods that merely rename an already clear operation.
+
+Code being technically understandable is not sufficient. It should actively communicate its intent.
+
 ## Duplication
 
 - Eliminate repeated **business knowledge** whose copies must stay in sync; centralize rules at the right owner.

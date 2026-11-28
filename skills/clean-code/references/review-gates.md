@@ -19,22 +19,109 @@ These are concise, original review questions derived from *Clean Code* (2008), n
 
 ## Applying the gates
 
-Use the [workflow quality checkpoint](../../clean-workflow/references/quality-checkpoint.md) for when to apply these gates. Passing build/tests or architecture checks alone does not establish implementation quality.
+These gates establish engineering quality during implementation, refactoring and independent review.
 
-- Inspect evidence in the requested scope. Use changed code and necessary context for a changeset; use the full declared inventory for an explicit solution/repo review. Check whether organisation reflects meaningful responsibilities or an accumulation of loosely related operations; challenge misplaced behaviour, artificial delegation and unnecessary indirection by their readability, cohesion and maintenance consequences.
-- Report a failed gate only with a location, evidence and concrete correctness, readability or change-cost impact, not merely a stylistic preference. Use [abstraction decisions](../../clean-design/references/abstraction-decisions.md) to assess capability use and boundary value. Do not enforce numeric limits for function length, arguments, classes or assertions.
-- Treat a smell as a question, not proof of a defect. Respect language semantics, accepted trade-offs, documented exceptions and deliberate repository choices. Do not prescribe or prohibit language constructs, implementation techniques or design patterns; evaluate their suitability within the actual design.
-- Use the [review principles catalogue](principles/index.md) (open the known family directly; use the index only for lookup) for heuristic meanings, applicability, exclusions and evidence thresholds. In a finding's **Principles** field, cite only the applicable code/concept or exact repository rule. Do not invent codes or attribute modern platform rules to the book.
-- During implementation/refactor, resolve material failures within authority and scope or disclose the blocker. During review, recommend a remedy without editing.
+Apply the relevant gates actively to the requested scope.
+
+A general engineering review or implementation approval must assess structural quality as well as behavioural correctness. A focused review may select only the relevant gates.
+
+Use the [workflow quality checkpoint](../../clean-workflow/references/quality-checkpoint.md) for first-pass implementation and technical planning.
+
+Use the [review procedure](../../clean-workflow/commands/review.md) for independent and standalone reviews.
+
+Passing builds, tests or architectural checks alone does not establish implementation quality.
+
+- Inspect evidence in the requested scope. Use changed code and necessary context for a changeset; use the declared inventory for an explicit broad review. Check whether organisation reflects meaningful responsibilities or an accumulation of loosely related operations.
+- Actively investigate misplaced behaviour, mixed abstraction levels, artificial delegation, duplicated knowledge and unnecessary indirection. Do not wait for a runtime defect to justify examining structural quality.
+- Report a failed gate only with a location, evidence and concrete correctness, readability, ownership or change-cost impact, not merely a stylistic preference.
+- Use [abstraction decisions](../../clean-design/references/abstraction-decisions.md) to assess capability use and boundary value. Do not enforce numeric limits for function length, arguments, classes or assertions.
+- Treat a smell as a question, not proof of a defect. Respect language semantics, accepted trade-offs, documented exceptions and deliberate repository choices.
+- Do not prescribe or prohibit language constructs, implementation techniques or design patterns; evaluate their suitability within the actual design.
+- Use the [review principles catalogue](principles/index.md) for heuristic meanings, applicability, exclusions and evidence thresholds. Open the known family directly; use the index only for lookup.
+- In a finding's **Principles** field, cite only the applicable code/concept or exact repository rule. Do not invent codes or attribute modern platform rules to the book.
+- During implementation or refactoring, resolve material failures within authority and scope or disclose the blocker.
+- During review, recommend a remedy without editing.
 - Severity expresses impact, not how many preferences were violated. Use the [review classifications](review-standards.md#severity-and-confidence).
 
-Build execution, compatibility, scope protection and truthful reporting are [operational safeguards](verification.md), not additional gates claimed to come from the book. Follow [verification guidance](verification.md) for executable evidence.
+Build execution, compatibility, scope protection and truthful reporting are [operational safeguards](verification.md), not additional gates claimed to come from the book.
+
+Follow [verification guidance](verification.md) for executable evidence.
+
+## Structural assessment
+
+Evaluate the resulting implementation as a coherent design, not merely as a collection of individually correct operations.
+
+### Functions and orchestration
+
+Inspect whether the main execution path communicates its purpose at a consistent level of abstraction.
+
+Investigate functions that combine retrieval, policy decisions, substantial transformations, external effects, resource management and recovery details without a clear organisation.
+
+Determine whether named operations would make the intent clearer while preserving ownership, ordering and correctness.
+
+Private methods are legitimate abstraction boundaries when they express cohesive operations, even when they have only one caller.
+
+Do not require additional types or interfaces when meaningful function-level decomposition is sufficient.
+
+Use [readability guidance](readability.md).
+
+### Responsibilities and ownership
+
+Inspect whether types own coherent responsibilities and whether independently changing policies or effects are appropriately separated.
+
+Investigate duplicated policy, unclear resource ownership, misplaced behaviour and dependencies that expose another component's implementation mechanics.
+
+Distinguish legitimate coordination from accumulated unrelated responsibilities.
+
+Moving behaviour into another class does not resolve an existing responsibility or abstraction problem unless the resulting design improves ownership, cohesion or comprehension.
+
+Use [design principles](../../clean-design/references/design.md) and [abstraction decisions](../../clean-design/references/abstraction-decisions.md).
+
+### Simplicity and conceptual integrity
+
+Inspect whether implementation complexity is justified by established requirements, invariants and credible failure modes.
+
+Determine whether successive fixes have accumulated branches, flags, locks, wrappers, helpers or defensive mechanisms around an unsuitable design.
+
+Prefer a cohesive design that preserves required guarantees with the least necessary complexity.
+
+Do not treat additional abstractions, smaller files or reduced line counts as independent evidence of improvement.
+
+Use [emergent design](../../clean-design/references/emergent-design.md).
+
+## Gate decisions
+
+A gate is satisfied when inspected evidence establishes that the applicable engineering condition is sufficiently met.
+
+Distinguish:
+
+- Satisfied: sufficient supporting evidence.
+- Material defect: concrete evidence establishes an unacceptable departure.
+- Unverified: relevant evidence or context is missing.
+- Not assessed: the concern was not inspected.
+- Not applicable: the concern does not apply to the requested scope.
+
+Do not equate absence of a reported finding with a satisfied gate.
+
+Do not require a separate report for every gate or mechanically enumerate every principle during routine implementation.
+
+For general reviews, disclose meaningful assessment coverage and limitations.
+
+For implementation approval, material failures of applicable engineering gates may prevent acceptance independently of behavioural test results.
+
+For focused source-only reviews, missing executable evidence limits runtime conclusions but does not invalidate structural findings.
+
+Use [review standards](review-standards.md) for classification and acceptance decisions.
 
 ## Language style and skill conventions
 
 Load only applicable language skills when language-specific semantics or conventions matter. Their rules do not impose an application architecture.
 
-Check whether contracts express their ownership and mutation semantics, and whether meaningful translations preserve their guarantees. Follow applicable repository and language conventions. No particular type shape or implementation technique is itself evidence of good design.
+Check whether contracts express their ownership and mutation semantics, and whether meaningful translations preserve their guarantees.
+
+Follow applicable repository and language conventions.
+
+No particular type shape or implementation technique is itself evidence of good design.
 
 ## Coverage Risk Gate
 
@@ -50,4 +137,10 @@ This is additional verification guidance, not a book-defined gate. Apply numeric
 
 Inspect risk-relevant failure paths, state changes and externally visible effects. A low score does not waive meaningful behavioural verification.
 
-Use the [hotspot template](../../clean-workflow/templates/hotspot-review.md) for evidence. In review mode, report without editing or unauthorised collection. Severity follows impact, not a metric alone. Prefer tests and local simplification, not an architecture rewrite solely because of CRAP.
+Use the [hotspot template](../../clean-workflow/templates/hotspot-review.md) for evidence.
+
+In review mode, report without editing or unauthorised collection.
+
+Severity follows impact, not a metric alone.
+
+Prefer tests and local simplification, not an architecture rewrite solely because of CRAP.
