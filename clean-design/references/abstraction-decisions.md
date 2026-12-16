@@ -23,6 +23,10 @@ Then ask a different question: does that owner need an interface, factory or ext
 
 A private helper can encapsulate a subordinate responsibility without multiple callers or an independently changing reason. Apply Clean Code's mandatory SLAP rules: keep the primary sequence visible at its owner, encapsulate lower-level responsibilities and reject wrappers that merely relocate it. Distinct nested orchestration and meaningful execution boundaries remain valid. An interface, layer or service must serve a present engineering purpose; one implementation or consumer does not disqualify it. Compare the complete caller and helper, including effect order and failure behaviour. See Clean Code's reading-flow guidance.
 
+## Local state as evidence of responsibility ownership
+
+Qualified families of local variables, mutable outcome flags and intermediate snapshots can reveal several responsibilities interleaved in one operation. Identify which responsibility needs each value and which outcome the caller actually consumes. Where lower-level bookkeeping belongs to a distinct subordinate operation, apply Clean Code's mandatory SLAP, naming and scope requirements: move its implementation state to that owner and expose the necessary outcome. Do not split a cohesive state transition, introduce a result type solely to reduce local count, or discard distinctions needed by the caller. Preserve resource ownership, transaction boundaries and evaluation order. See Clean Code's readability guidance and required reading-flow example.
+
 ## Worked examples
 
 The primary skill requires reading both [meaningful abstraction](examples/meaningful-abstraction.md) and [unnecessary abstraction](examples/unnecessary-abstraction.md) before structural implementation, refactoring or review decisions. Apply Clean Code's required calibration as well. Use the examples for judgement, not a prescribed shape.

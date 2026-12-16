@@ -71,9 +71,11 @@ import(job, cancellation):
 
         try:
             await store.insert(rows, cancellation)
+
             return true
         catch error:
             releaseFailedImport(job.id)
+
             raise ImportFailed(job.id, error)
     finally:
         gate.release()
@@ -95,7 +97,7 @@ releaseFailedImport(jobId):
         completion.notifyFailure(jobId)
 ```
 
-The owner directly exposes eligibility, preparation, persistence, recovery and outcome. Each helper implements a distinct subordinate responsibility. The eligibility decision itself, gate lifetime and failure policy remain visible. Single-caller helpers are sufficient; no new type is needed. The exact decomposition is not mandatory when another structure meets the same rules.
+The owner directly exposes eligibility, preparation, persistence, recovery and outcome. Each helper implements a distinct subordinate responsibility. The eligibility decision itself, gate lifetime and failure policy remain visible. Single-caller helpers are sufficient; no new type is needed. The exact decomposition is not mandatory when another structure meets the same rules. Local names (`rows`, `error`) derive meaning from their owning scope; qualifiers are needed only when they convey a distinction. Whitespace separates eligibility, construction, execution and outcome without fragmenting cohesive cleanup.
 
 ## Non-compliant alternative — relocated orchestration
 

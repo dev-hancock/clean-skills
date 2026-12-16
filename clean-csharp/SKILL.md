@@ -11,7 +11,11 @@ Use idiomatic, readable C# and correct .NET runtime semantics. This skill provid
 
 Inspect scoped source and relevant project configuration (target framework, language version, nullable settings, `.editorconfig`, analysers, SDK/test runner). Reuse known evidence; do not inspect every manifest by default. C# and .NET implementation MUST apply the mandatory SLAP and DRY rules in Clean Code, KISS, YAGNI and SOLID in Clean Design, and established architectural boundaries; use language and runtime semantics to preserve their guarantees. Preserve authorised behaviour and public contracts. Follow controlling repository conventions, including formatting and tooling; disclose material conflicts. Do not upgrade versions, install packages or introduce a framework to satisfy this guide. A review does not authorise edits or commands with write effects.
 
-Use the smallest applicable reference:
+**Required naming and formatting guidance:** For C# structural implementation, refactoring or review (including a complete-class or method assessment), MUST read [coding standards](references/coding-standards.md) before deciding or assessing the structure. Apply Clean Code's required readability and example calibration. Reuse current content already loaded in this agent's context; perceived simplicity and small diffs do not exempt structural work. For a task specifically concerning C# naming or formatting, MUST also load coding standards. If unavailable, disclose the limitation.
+
+Within authorised scope, use accurate contextual names, descriptive collaborators (`logger`, `timeProvider`) and `cancellationToken` where contracts permit; use `_logger` for a retained private instance logger unless a meaningful distinction or controlling convention requires otherwise. Do not create redundant fields merely for naming. When an argument or parameter list is multiline, MUST place each argument or parameter on its own line. Preserve fixed signatures and controlling repository configuration; apply semantic whitespace as defined by Clean Code.
+
+Use the smallest additional applicable reference:
 
 | Concern | Reference |
 | --- | --- |
@@ -25,7 +29,7 @@ Do not open all references merely because the project contains C#. In mixed-lang
 
 ## Boundaries
 
-- clean-code owns universal readability, reliability, concurrency, tests and evidence-based verification. Consult relevant references only as needed.
+- clean-code owns universal readability, reliability, concurrency, tests and evidence-based verification. Load its required readability and calibration references when applicable; consult other relevant references as needed.
 - clean-design owns responsibility, abstraction and structural design. C# features do not justify creating new abstractions on their own.
 - Repository architecture and applicable separately installed architecture guidance own architectural boundaries and cross-component guarantees.
 - EGM owns implementation and independent review workflows. Follow the active EGM skill, not a second delivery procedure.

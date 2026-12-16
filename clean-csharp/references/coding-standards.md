@@ -1,6 +1,6 @@
 # C# coding style and language standards
 
-Apply language correctness rules within the requested scope. Naming, formatting and ordering below are fallback style defaults when the repository has no established convention; configured rules and existing public contracts take precedence. They are not behavioural defects or requirements from the book.
+Apply language correctness rules within the requested scope. Naming, formatting and ordering conventions marked as defaults apply where the repository has no established convention. The explicit MUST/MUST NOT requirements for names and multiline layout apply within authorised scope, subject to controlling configuration and fixed contracts. A conflicting convention requires an explicit, concrete justification; report material conflicts rather than silently choosing. Mechanical violations are not necessarily behavioural defects or book requirements.
 
 ## Authority and core requirements
 
@@ -9,7 +9,7 @@ Apply language correctness rules within the requested scope. Naming, formatting 
 - Honour repository analysers, nullable settings, `.editorconfig` and build rules, including configured warnings-as-errors. Assess each diagnostic against actual contracts and behaviour; do not change correct code or suppress a warning merely to pass. Use the narrowest justified suppression allowed by repository policy for an unavoidable false positive, and explain why; do not disable a rule globally for an isolated finding.
 - MUST NOT upgrade frameworks, packages or language versions solely for style. Check actual framework/API support before using modern features.
 - Use the [operating rules](../SKILL.md#operating-rules). Report conflicts with controlling repository instructions rather than silently weakening an approved rule or changing unrelated code.
-- MUST denotes correctness, compatibility or controlling policy requirements; style defaults allow justified exceptions. Do not use language guidance to introduce domain roles or framework dependencies.
+- MUST denotes a requirement, including the explicitly mandatory naming and layout rules; SHOULD or prefer denotes a default with justified exceptions. Do not use language guidance to introduce domain roles or framework dependencies.
 
 ## Naming
 
@@ -29,15 +29,19 @@ Apply language correctness rules within the requested scope. Naming, formatting 
 - Use positive, meaningful boolean names such as `IsActive`, `HasLicenses`, `CanDelete` and `ShouldRetry`. Prefer established `TryGet` and `TryParse` conventions when an operation reports success and produces a value; use nullable annotations that accurately express its contract.
 - Use plural collection names such as `Devices`, `Licenses` and `Specifications`.
 - Use domain terminology and names that disclose significant effects. Preserve externally defined names unless their contract is intentionally changed.
+- Apply Clean Code's contextual naming and local scope requirements. Use descriptive collaborator names (`logger`, `timeProvider`, `repository`, `publisher`) and `cancellationToken` rather than unnecessarily abbreviated names such as `log`, `time` and `ct`. MUST NOT introduce redundant qualifications solely to repeat the class or method context. Keep qualifications when needed to distinguish responsibilities.
+- Retained private instance fields follow `_camelCase` unless a controlling convention dictates otherwise; use `_logger` for the sole instance logger. Primary-constructor parameters remain `camelCase`; do not create duplicate captured fields, constructors or properties solely to change naming. Preserve framework, interface and externally fixed parameter names, including named-argument compatibility. Apply these requirements consistently across the authorised scope.
 
 ## File layout and formatting
 
-Use repository formatting configuration where present. The following are defaults for otherwise unconstrained code; do not reformat unrelated files.
+Use repository formatting configuration where present. The following are defaults for otherwise unconstrained code except for the explicitly mandatory consistency rules; do not reformat unrelated files.
 
 - Prefer file-scoped namespaces where supported.
 - Place `using` directives at the top of the file, ordered: System namespaces, third-party namespaces, project namespaces.
 - Prefer tabs for indentation when no repository convention is defined; do not mix indentation styles.
 - Aim for a source line length of 120 characters where readable.
+- When a declaration, invocation or construction has a multiline parameter or argument list, MUST put each parameter or argument on its own line. Do not mix compact and vertical layout within the same list. Short, readable single-line lists remain valid. Apply the same vertical consistency to multiline initialisers and multi-stage fluent/LINQ chains. Do not break simple member access or introduce extra local variables merely to achieve a layout.
+- MUST use semantic whitespace to group cohesive steps and separate meaningful phases, guards, effects and outcomes, as defined by Clean Code. Formatter compliance is not evidence of semantic readability. Apply the layout to all authorised methods, including unchanged portions of a full-class refactor. See [naming and layout examples](examples.md#contextual-naming-and-semantic-layout).
 - Prefer Allman braces. Use braces for `if`/`else`, `for`, `foreach`, `while`, `do`/`while`, `lock` and `using` statements.
 - Avoid `this.` unless required by framework conventions or to disambiguate.
 - Follow configured modifier ordering. Do not impose an additional sequence.

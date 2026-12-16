@@ -98,6 +98,33 @@ Co-locate the mapper with the query/view feature. It needs no interface or DI re
 
 Verify observable view content, status tokens (including the fallback), visible-item filtering, empty collections, ordering and snapshot behaviour against existing requirements. Preserve provider translation for `IQueryable<T>`; these method-group examples are for LINQ to Objects. A separate, authorised contract design may retain typed status in internal views and perform string conversion at an external boundary; that is not part of this refactor.
 
+## Contextual naming and semantic layout
+
+Assume an existing export operation acquires an exclusive lease for a document, loads it, validates it and writes the export. The lease must remain held through the write. A retained logger already exists as `_logger`; no new constructor or field is required. Prefer the cohesive local names and consistent vertical layout below instead of `exportLease`, `exportDocument`, `ct`, or mixing compact and vertical arguments:
+
+```csharp
+public async Task ExportAsync(
+	DocumentId id,
+	ExportFormat format,
+	CancellationToken cancellationToken)
+{
+	using var lease = await gate.EnterAsync(id, cancellationToken);
+
+	var document = await repository.GetAsync(id, cancellationToken);
+
+	Validate(document, format);
+
+	await writer.WriteAsync(
+		document,
+		format,
+		cancellationToken);
+
+	_logger.LogDebug("Exported document {DocumentId}.", id);
+}
+```
+
+The gate scope and effects remain explicit; the acquisition expression supplies the lease's context. `id` is unambiguous here, but `sourceId` and `targetId` would be necessary when both identities matter. Keep genuinely short calls on one line; once an argument or parameter list is multiline, each belongs on its own line. The blank lines distinguish acquisition, loading, validation, writing and reporting. Do not introduce a helper for the logging call or the lease merely to shorten the method. Preserve the repository's async-context convention and any fixed signatures.
+
 ## Callback state
 
 Unnecessary deferred mutation can obscure a simple choice:
@@ -142,6 +169,7 @@ Use abstraction decisions to identify shared knowledge, not just repeated arithm
 public async Task ProcessAsync(CancellationToken cancellationToken = default)
 {
 	var input = await _source.ReadAsync(cancellationToken);
+
 	await _processor.ProcessAsync(input, cancellationToken);
 }
 ```
