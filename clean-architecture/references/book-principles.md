@@ -1,6 +1,6 @@
 # Book principles
 
-A concise, original guide to major ideas in Robert C. Martin's *Clean Architecture* (2017). Chapter references indicate provenance, not a transcription. Read the book for its full arguments and case studies. Distinguish these principles from the optional engineering concerns in other references.
+A concise, original guide to major ideas in Robert C. Martin's *Clean Architecture* (2017). Chapter references indicate provenance, not a transcription. Read the book for its full arguments and case studies. Supplementary techniques in other references are distinct from the mandatory engineering principles; their applicability depends on the actual requirements.
 
 ## Architecture's purpose (Chapters 1–2, 15–18)
 
@@ -19,7 +19,7 @@ A concise, original guide to major ideas in Robert C. Martin's *Clean Architectu
 
 ## SOLID (Chapters 7–11)
 
-See [SOLID principles](../../clean-design/references/solid.md) for the five principles and their shared trade-offs. At component scale, apply them to actual policy ownership, substitutability and dependency direction; use the component principles below for packaging and stability.
+See [SOLID principles](../../clean-design/references/solid.md) for the five mandatory principles and their combined application. At component scale, apply them to actual policy ownership, substitutability and dependency direction; use the component principles below for packaging and stability.
 
 ## Components: cohesion (Chapters 12–13)
 
@@ -37,7 +37,7 @@ See [SOLID principles](../../clean-design/references/solid.md) for the five prin
 
 ## Policy, entities and use cases (Chapters 19–20)
 
-- Separate policies by their level of business generality. Higher-level policy should not be constrained by a particular delivery, storage or execution mechanism.
+- Separate policies by their level of business generality. Higher-level policy MUST NOT depend on inappropriate delivery, storage or execution details that violate established architectural boundaries.
 - **Entities** express general business rules. They need not be DDD aggregates, ORM entities, classes or a specified project.
 - **Use cases** express application-specific rules and coordinate the interaction needed to achieve an actor's goal.
 - Treat an application's use-case input/output as policy-relevant meaning, not as uncontrolled external framework data.

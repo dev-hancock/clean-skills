@@ -20,7 +20,7 @@ These are practical interpretations of Chapters 6 and 8, not instructions to int
 - Constructors should establish usable state, not hide unrelated processing or expensive side effects.
 - Make dependencies explicit; avoid hidden service lookup and ambient mutable state.
 - Use dependency injection where useful, without requiring a container or registration framework.
-- Let system structure grow from demonstrated needs. Do not add layers or extension mechanisms for hypothetical future requirements.
+- YAGNI limits speculative functionality, not structures serving present engineering purposes such as cohesive ownership, encapsulation or dependency boundaries. Do not add layers or extension mechanisms solely for hypothetical future requirements.
 - Use cohesive responsibilities and intentional extension points rather than scattered special cases.
 
 Chapter 11 discusses system construction, dependency injection, cross-cutting concerns, emergent architecture and domain-specific languages. Those topics do not require adopting DDD or establish a detailed service-layer ownership model. For an adopted/requested Clean Architecture target, load [boundaries and use cases](boundaries-and-use-cases.md) for architectural ownership and use-case boundaries. Do not impose that architecture on other targets.

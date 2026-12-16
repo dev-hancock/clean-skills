@@ -7,7 +7,7 @@ A usable order of work is: **make behaviour visible → satisfy it → remove du
 - Start with representative use cases and tests; a design that passes contrived tests may still violate real contracts.
 - Identify distinct responsibilities **before first implementation**, not only during later refactoring. Separate independent change drivers early; use a direct concrete implementation where that preserves the boundary. Design meaningful extension seams for approved upcoming variations, not speculative future providers.
 - Keep the solution expressive: clear names, locally understandable control flow, explicit state ownership and failure semantics.
-- Reduce concepts and files **after** proving their value. Fewest classes is not the goal; fewest *unnecessary* concepts is.
+- Remove unnecessary concepts and files after evaluating their purpose and boundaries. Fewest classes is not the goal; fewest *unnecessary* concepts is.
 
 The linked refinement loop applies to behaviour-preserving changes to existing code and small improvements made **during initial coding**. It is not a prescribed follow-up refactor phase for newly completed work. First-pass implementation quality is established by relevant design decisions and actual implementation evidence.
 

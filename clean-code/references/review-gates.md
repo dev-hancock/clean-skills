@@ -13,7 +13,7 @@ These are concise, original review questions derived from *Clean Code* (2008), n
 | Clean tests | Tests are readable, focused, fast, independent, repeatable, self-validating and written in time to guide the change. | Chapter 9 |
 | Cohesive classes and modules | Behaviour belongs with the responsibility, policy or state it serves, not scattered across unrelated components merely for reuse or convenience. Independent change drivers are separated when warranted; interfaces and dependencies support actual consumers without ceremonial indirection. | Chapter 10 |
 | Separated construction and use | Composition is distinct from runtime policy; system structure supports the required concerns without needless machinery. | Chapter 11 |
-| Simple emergent design | Behaviour has credible tests, duplicated knowledge is removed, and structure and interactions express intent. Extraction clarifies responsibility, improves cohesion, protects a meaningful boundary or reduces change cost; moving code alone is not improvement. Meaningful boundaries are retained and unnecessary elements eliminated. | Chapter 12 |
+| Simple emergent design | Behaviour has credible tests, shared knowledge has an appropriate authoritative representation, unnecessary duplication is removed, and structure and interactions express intent. Extraction clarifies responsibility, improves cohesion, protects a meaningful boundary or reduces change cost; moving code alone is not improvement. Meaningful boundaries are retained and unnecessary elements eliminated. | Chapter 12 |
 | Deliberate concurrency | Shared state, synchronisation, ordering and shutdown have explicit ownership and relevant tests when concurrency exists. | Chapter 13 |
 | No unexplained smells | Concrete naming, function, duplication, coupling and dead-code concerns have been investigated rather than accepted mechanically. | Chapter 17 |
 
@@ -77,7 +77,7 @@ Inspect whether implementation complexity is justified by established requiremen
 
 Determine whether successive fixes have accumulated branches, flags, locks, wrappers, helpers or defensive mechanisms around an unsuitable design.
 
-Prefer a cohesive design that preserves required guarantees with the least necessary complexity.
+Among designs satisfying the mandatory principles and required guarantees, select the cohesive design with the least necessary complexity. Use the decision criteria in [Clean Design](../../clean-design/SKILL.md#instructions).
 
 Do not treat additional abstractions, smaller files or reduced line counts as independent evidence of improvement.
 

@@ -6,7 +6,7 @@ Supplementary Clean Code-informed signals retained from the original clean-code 
 
 | Signal | What to inspect / preferred response |
 | --- | --- |
-| Multiple levels of abstraction | Separate orchestration from low-level parsing/storage details when comprehension improves. |
+| Multiple levels of abstraction | Each method MUST maintain a consistent abstraction level; use named operations when they express meaningful subordinate stages without obscuring guarantees. |
 | Boolean controls unrelated behaviours | Prefer separate named operations or domain mode where distinction is meaningful. |
 | Output parameters or temporal call requirements | Return explicit results / encapsulate required sequence where appropriate. |
 | Copy/pasted business policy | Centralize the knowledge at its owner; don't unify coincidental syntax. |
@@ -24,7 +24,7 @@ Supplementary Clean Code-informed signals retained from the original clean-code 
 | Primitive obsession | Create a value type when an invariant/unit prevents actual bugs. |
 | Value object explosion | Return to direct values when wrappers carry no meaningful semantics. |
 | Large class with disjoint collaborators | Identify reasons to change; split along actual policy ownership. |
-| Type with only one trivial client and no invariant | Inline if doing so simplifies reading and doesn't remove a real boundary. |
+| Type with one trivial client and no invariant | Assess its present responsibility, contract or boundary; one client alone does not justify inlining. |
 | Cyclic dependency / import tangle | Change responsibilities or ports so dependency direction is intelligible. |
 | Hidden service locator, singleton mutable state | Make capabilities and lifetimes explicit. |
 | Constructor parameter bag | Inspect cohesion; don't conceal the problem inside a `Dependencies` record. |

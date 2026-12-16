@@ -4,11 +4,11 @@
 
 First ask: what does this class own? Which rule, state, external effect or lifetime would cause it to change? If unrelated concerns share an owner only because it was convenient, separate them. A concrete class or module can be enough.
 
-Then ask a different question: does that owner need an interface, factory or extra layer? Add one if it protects a real boundary, makes an actual dependency easier to change or supports an approved variation. Do not require two implementations, but do not invent future consumers. Preserve genuine existing boundaries. SOLID principles MUST be applied together, not reduced to a target number of types.
+Then ask a different question: does that owner need an interface, factory or extra layer? Assess its present engineering purpose using the criteria below, including boundary protection, cohesive responsibility and change isolation. A single implementation or consumer MUST NOT alone disqualify an abstraction; hypothetical future use alone MUST NOT justify one. Preserve genuine existing boundaries. SOLID principles MUST be applied together, not reduced to a target number of types.
 
 ## Deterministic transformations
 
-- Keep trivial projections inline. Use a named private function for a small local transformation. When mapping nested objects/collections or converting several representations, consider a feature-local mapper.
+- Keep trivial projections inline when consistent with the caller's abstraction level. A named private function can express a nontrivial local transformation; for nested mapping or several representations, a feature-local mapper may be suitable.
 - Name it for its result. Keep it near the feature that owns the destination. Prefer a pure function or stateless module where no state or dependencies are needed.
 - A deterministic transformation returns a result from its inputs. Do not add I/O, service lookup, hidden mutation or unrelated business decisions. Keep business rules with their owner; output-specific filtering and formatting may belong to the mapper.
 - Do not add dependency registration, interfaces, factories, base classes or mapping packages solely to name a transformation. Preserve null/unknown values, filtering, order, errors, dependency direction and query execution location.
@@ -16,12 +16,12 @@ Then ask a different question: does that owner need an interface, factory or ext
 ## Existing capabilities and design justification
 
 1. Check the language, framework and codebase for a capability that already meets the requirement. Verify its failure and lifetime semantics rather than assuming it is sufficient.
-2. Identify the concrete gap: missing required behaviour, ownership, safety or a credible failure. Do not build stronger guarantees just because they sound useful.
+2. Identify the concrete engineering purpose: for example required behaviour, responsibility ownership, clarity, dependency direction, shared knowledge, safety or a credible failure. Do not build stronger guarantees just because they sound useful.
 3. Compare using the existing capability directly, wrapping it in a meaningful boundary and creating a new mechanism. State what each adds and costs. Do not recreate a library or remove a boundary that protects policy merely because the library can perform the underlying call.
 
 ## Local operations versus architectural boundaries
 
-A private helper names a local concept. It does not need multiple callers or an independently changing reason. An interface, layer or new service adds a larger dependency cost and needs stronger justification. Compare the complete caller and helper, including effect order and failure behaviour. See Clean Code's reading-flow guidance.
+A private helper names a local concept. It does not need multiple callers or an independently changing reason. An interface, layer or service must serve a present engineering purpose; one implementation or consumer does not disqualify it. Compare the complete caller and helper, including effect order and failure behaviour. See Clean Code's reading-flow guidance.
 
 ## Worked examples
 
@@ -36,7 +36,7 @@ Compare [meaningful abstraction](../examples/meaningful-abstraction.md) and [unn
 
 ## Evidence supporting separation or abstraction
 
-Different reasons to change; distinct state, security, failure or cancellation rules; a real I/O or trust boundary; a stable consumer contract with actual or approved variation; independent testing made materially harder by intertwined concerns; or one shared rule that must remain consistent.
+Assess the actual purpose: establishing a cohesive responsibility; separating abstraction levels or encapsulating subordinate details; preserving an architectural boundary or dependency direction; isolating independently changing responsibilities; consolidating genuinely shared knowledge or behaviour; providing a required behavioural contract; or enabling required verification or substitution not reasonably achieved through existing boundaries. Check the effect on callers, guarantees and dependencies. An abstraction serving only hypothetical future functionality, or a pure forwarder with no distinct responsibility, contract or boundary, is not justified by its name alone.
 
 ## Warning signs
 

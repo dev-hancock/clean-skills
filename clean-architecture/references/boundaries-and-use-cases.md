@@ -60,9 +60,9 @@ External interaction -> use-case policy -> business policy
 ## Known change and architectural alternatives
 
 - Inspect the actual consumers and relevant *approved* downstream requirements before selecting a boundary.
-- Keep high-impact choices changeable when a concrete anticipated change justifies the cost. Avoid both premature full frameworks and shortcuts that disregard known variation.
+- Preserve change isolation for present responsibilities and boundaries; an abstraction need not await a second implementation or a concrete future feature. Avoid both premature full frameworks and shortcuts that disregard known variation.
 - Compare credible alternatives by cohesion, coupling, change impact, execution guarantees, operational complexity and understandability.
-- Apply SOLID and component principles together. Resolve tensions with the simplest cohesive design that preserves established requirements and guarantees; an unavoidable departure from a mandatory principle requires a concrete, defensible justification.
+- Apply SOLID and component principles together. Resolve tensions with the simplest cohesive design that satisfies the mandatory principles, established requirements and guarantees; an unavoidable departure from a mandatory principle requires a concrete, defensible justification.
 
 For formal delivery, use the [technical-design work-item guidance](../../clean-workflow/references/technical-design.md); this reference does not require a work item.
 

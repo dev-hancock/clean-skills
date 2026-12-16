@@ -12,7 +12,7 @@ Use when the task involves consequential dependency direction, component ownersh
 
 ## A focused architectural question
 
-Identify the affected policy and consumers, actual dependencies, change drivers, state/failure semantics and concrete constraints. Test the proposed boundary against those facts. Present the simplest viable design, trade-offs and evidence needed to validate claims. A material review should look for counterexamples and failure modes, not confirm that a named pattern appears.
+Identify the affected policy and consumers, actual dependencies, change drivers, state/failure semantics and concrete constraints. Test the proposed boundary against those facts. Among designs satisfying the mandatory principles and guarantees, select the simplest viable design; explain trade-offs and evidence needed to validate claims. A material review should look for counterexamples and failure modes, not confirm that a named pattern appears. For the conceptual decision order, see [Clean Design](../clean-design/SKILL.md#instructions).
 
 Do not infer authorisation to refactor. Do not invent reliability guarantees or new scope to achieve theoretical architectural purity. Reuse existing architecture when fit for purpose. A diagram or project layout is not proof of isolation.
 
