@@ -32,7 +32,7 @@ Read the reference that helps settle the current design decision. Do not load th
 | --- | --- |
 | Decide what belongs together | [Class design](references/design.md) |
 | Decide whether to extract a helper, interface or service | [Abstraction decisions](references/abstraction-decisions.md) |
-| Compare concrete alternatives | [Meaningful abstraction](examples/meaningful-abstraction.md), [unnecessary abstraction](examples/unnecessary-abstraction.md), or [design decisions](examples/design-decisions.md) |
+| Compare concrete alternatives | [Meaningful abstraction](references/examples/meaningful-abstraction.md), [unnecessary abstraction](references/examples/unnecessary-abstraction.md), or [design decisions](references/examples/design-decisions.md) |
 | Apply a structural change safely | [Refactoring decisions](references/refactoring-decisions.md) and [verification](references/verification.md) |
 | Improve a design as you work | [Successive refinement](references/emergent-design.md) |
 | Understand a specific design principle | [SOLID](references/solid.md) or [preventative design](references/preventative-design.md) |

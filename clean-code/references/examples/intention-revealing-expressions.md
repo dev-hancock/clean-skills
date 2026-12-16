@@ -31,4 +31,4 @@ The name explains eligibility rather than how the condition is calculated. Prese
 
 If the enclosing operation exists only to calculate eligibility, retain the original expression when it already reads clearly. Do not wrap an obvious condition such as `order.paid` just to introduce another name.
 
-Use [readability](../references/readability.md).
+Use [readability](../readability.md).

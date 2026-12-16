@@ -30,7 +30,7 @@ A structural defect can be real without a failed runtime test. Establish its act
 
 ## Worked examples
 
-Use [successive refinement](../examples/successive-refinement.md) for non-trivial comparisons. For specific questions see [reading flow](../examples/reading-flow.md), [intention-revealing expressions](../examples/intention-revealing-expressions.md) and [error handling](../examples/error-handling.md). Clean Design's meaningful-abstraction example compares extraction and retention. Examples calibrate judgement; do not copy their decomposition mechanically.
+Use [successive refinement](examples/successive-refinement.md) for non-trivial comparisons. For specific questions see [reading flow](examples/reading-flow.md), [intention-revealing expressions](examples/intention-revealing-expressions.md) and [error handling](examples/error-handling.md). Clean Design's meaningful-abstraction example compares extraction and retention. Examples calibrate judgement; do not copy their decomposition mechanically.
 
 ## Duplication
 

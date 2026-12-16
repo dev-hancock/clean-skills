@@ -34,11 +34,11 @@ Read only the reference that answers your current question. Open examples when a
 | Handle failure or recovery | [Reliability](references/reliability.md) |
 | Reason about shared state or concurrent work | [Concurrency](references/concurrency.md) |
 | Design meaningful tests | [Testing](references/testing.md) |
-| Judge whether a test actually proves the required behaviour | [Behavioural assessment](references/behavioural-assessment.md) and [test adequacy example](examples/test-adequacy.md) |
-| Decide whether required behaviour is established | [Evidence and acceptance](references/evidence-and-acceptance.md) and [acceptance evidence example](examples/acceptance-evidence.md) |
+| Judge whether a test actually proves the required behaviour | [Behavioural assessment](references/behavioural-assessment.md) and [test adequacy example](references/examples/test-adequacy.md) |
+| Decide whether required behaviour is established | [Evidence and acceptance](references/evidence-and-acceptance.md) and [acceptance evidence example](references/examples/acceptance-evidence.md) |
 | Establish evidence before making a claim | [Verification](references/verification.md) |
 | Judge the impact of a code finding | [Review standards](references/review-standards.md) |
-| Compare complete versions of a difficult operation | [Successive refinement](examples/successive-refinement.md) |
+| Compare complete versions of a difficult operation | [Successive refinement](references/examples/successive-refinement.md) |
 | Investigate a specific heuristic or smell | [Principles index](references/principles/index.md) or [diagnostics](references/refactoring-smells.md) |
 
 For responsibility and abstraction decisions, consult Clean Design when relevant. This skill supplies knowledge, not workflow stages, permission or approval. Any additional specialist guidance is selected by the caller or active workflow.

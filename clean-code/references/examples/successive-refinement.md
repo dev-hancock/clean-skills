@@ -91,4 +91,4 @@ Prefer the complete candidate because it clarifies both success and failure with
 
 Stop here. Wrapping the insert, gate acquisition or `return true` would only add navigation. Do not hide the gate or invent another architecture to shorten the method.
 
-Use [readability](../references/readability.md) to judge the full original and candidate in real code.
+Use [readability](../readability.md) to judge the full original and candidate in real code.

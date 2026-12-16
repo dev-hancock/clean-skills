@@ -28,4 +28,4 @@ archive(document):
 
 Prefer the candidate. The main effect is visible without following nested conditions. Keep short-circuit evaluation: do not inspect completeness when the document is locked. The save, return values and error propagation are unchanged. No helper or additional type is needed.
 
-Use [readability](../references/readability.md) to assess the actual caller.
+Use [readability](../readability.md) to assess the actual caller.

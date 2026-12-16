@@ -44,4 +44,4 @@ Prefer the named local operation when it makes the recovery policy easier to rea
 
 Recovery still happens before classifying the original error. A disposal failure still propagates after attempting notification. Do not swallow errors, move cancellation handling ahead of cleanup or expand the protected region. Compare the complete enclosing operation in real code.
 
-See [reliability](../references/reliability.md) and [readability](../references/readability.md).
+See [reliability](../reliability.md) and [readability](../readability.md).

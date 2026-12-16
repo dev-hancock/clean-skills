@@ -17,4 +17,4 @@ Introduce a save-strategy contract, its sole implementation, a factory and regis
 
 Keep the direct operation unless another boundary solves a real problem. For example, retain an existing adapter that protects the application from a storage dependency. Do not confuse that architectural decision with extracting a meaningful local helper: a substantial local transformation can deserve a name without needing an interface.
 
-See [abstraction decisions](../references/abstraction-decisions.md).
+See [abstraction decisions](../abstraction-decisions.md).

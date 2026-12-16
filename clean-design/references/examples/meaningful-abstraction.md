@@ -68,4 +68,4 @@ Do not move an acquire-and-release scope into a helper that returns an already r
 
 Extract a cohesive subordinate operation when its name removes the need to decode mechanics. Reject a forwarding wrapper that conceals a simple effect or important policy. Compare the complete caller and preserve behaviour. A preference is not automatically a material defect.
 
-See [abstraction decisions](../references/abstraction-decisions.md).
+See [abstraction decisions](../abstraction-decisions.md).

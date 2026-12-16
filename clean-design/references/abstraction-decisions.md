@@ -25,7 +25,7 @@ A private helper names a local concept. It does not need multiple callers or an 
 
 ## Worked examples
 
-Compare [meaningful abstraction](../examples/meaningful-abstraction.md) and [unnecessary abstraction](../examples/unnecessary-abstraction.md). Use the examples for judgement, not a prescribed shape.
+Compare [meaningful abstraction](examples/meaningful-abstraction.md) and [unnecessary abstraction](examples/unnecessary-abstraction.md). Use the examples for judgement, not a prescribed shape.
 
 ## Decision procedure
 
