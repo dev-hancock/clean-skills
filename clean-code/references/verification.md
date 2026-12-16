@@ -26,7 +26,7 @@ If the repository already has a useful, current code graph, use focused relation
 
 1. Run the relevant authorised checks. Include required compilation, tests, type and analyser checks. None substitutes automatically for another.
 2. Confirm actual execution; zero discovered tests is not a pass.
-3. Investigate failures. Distinguish introduced defects, existing failures and environmental blockers.
+3. Investigate failures and static analysis findings in context. Distinguish real defects, justified exceptions, existing failures and environmental blockers; do not make a change that undermines a required contract merely to silence a diagnostic.
 4. If authorised to edit, fix introduced defects within scope. Do not weaken tests, skip checks or change dependency versions just to pass.
 5. Rerun checks invalidated by edits. Broaden when actual affected shared components or integration risk warrants it. Reuse still-applicable results unless policy requires a fresh run.
 6. Check the required guarantees and risks before completion. Report blocked or unperformed checks and missing evidence instead of claiming success.

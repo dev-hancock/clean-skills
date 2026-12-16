@@ -24,6 +24,7 @@ Persistence is a mechanism relative to business policy, but durability, identity
 
 - Identify the logical operation when duplicate execution can cause incorrect effects. Equal payloads need not represent the same operation.
 - Prefer naturally repeatable behaviour where it fits the use case; introduce durable duplicate protection when real effects require it.
+- For checkpointed work, advance the position only once the required outcome is durable. If the outcome and checkpoint commit separately, recover from a recorded outcome using a stable work identifier so an interruption neither skips unfinished work nor repeats completed effects. Test the interruption between the two writes.
 - If business state and a record of work to publish must commit together, preserve their atomicity using a mechanism that genuinely supports it.
 - Delivery after local commit may still be repeated. Consider downstream idempotency or reconciliation for duplicate-sensitive consumers.
 - Do not introduce inbox, outbox, saga or other infrastructure merely to demonstrate an architectural pattern.

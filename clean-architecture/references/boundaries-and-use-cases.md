@@ -14,7 +14,7 @@ Apply the [book's policy levels and Dependency Rule](book-principles.md#screamin
 
 ## Dependency direction and change isolation
 
-- Source dependencies should point to stable, higher-level policy. An outer mechanism may implement a contract owned nearer its policy consumer.
+- Source dependencies MUST preserve established architectural boundaries and MUST NOT make high-level policy depend on inappropriate low-level details. An outer mechanism may implement a contract owned nearer its policy consumer.
 - An outward runtime call is not a violation when the higher-level policy does not depend on the implementation.
 - Translation at a meaningful boundary protects each side's representation; avoid passing provider or delivery-specific shapes inward as policy types.
 - Avoid dependency cycles between components. Correct responsibilities and contracts before adding a general shared component.
@@ -62,7 +62,7 @@ External interaction -> use-case policy -> business policy
 - Inspect the actual consumers and relevant *approved* downstream requirements before selecting a boundary.
 - Keep high-impact choices changeable when a concrete anticipated change justifies the cost. Avoid both premature full frameworks and shortcuts that disregard known variation.
 - Compare credible alternatives by cohesion, coupling, change impact, execution guarantees, operational complexity and understandability.
-- Make intentional trade-offs explicit; do not pretend all SOLID and component principles can be maximised at once.
+- Apply SOLID and component principles together. Resolve tensions with the simplest cohesive design that preserves established requirements and guarantees; an unavoidable departure from a mandatory principle requires a concrete, defensible justification.
 
 For formal delivery, use the [technical-design work-item guidance](../../clean-workflow/references/technical-design.md); this reference does not require a work item.
 

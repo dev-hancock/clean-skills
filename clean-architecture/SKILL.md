@@ -6,7 +6,7 @@ argument-hint: 'boundary, policy, dependency, system design or architecture revi
 
 # Clean Architecture — on-demand architectural reasoning
 
-Protect important policies from unrelated mechanisms and change. Follow the project's approved boundaries unless a change is authorised. Apply Clean Architecture principles proportionately, not as a mandate for layers, projects, adapters or patterns. This is a reference skill, **not** an additional eight-step process or independent approval gate.
+Protect important policies from unrelated mechanisms and change. Architectural dependency direction MUST preserve established boundaries; high-level policy MUST NOT depend on inappropriate low-level details, and required cross-boundary guarantees MUST be preserved. Follow the project's approved boundaries unless a change is authorised. Apply mandatory SOLID, KISS and YAGNI from analysis through implementation and review, alongside Clean Code's SLAP and DRY; a particular layer, adapter or interface is a technique, not a requirement. This is a reference skill, **not** an additional process or independent approval gate.
 
 Use when the task involves consequential dependency direction, component ownership, use-case boundaries, integration contracts, durable state/consistency or system evolution. For local structural decisions use [design](../clean-design/references/design.md) or [abstraction decisions](../clean-design/references/abstraction-decisions.md); for implementation quality use the matching [clean-code reference](../clean-code/SKILL.md) only if the concern is not already known. Neither requires a separate architecture pass within stable boundaries.
 

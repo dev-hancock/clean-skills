@@ -8,7 +8,7 @@
 
 ## Cohesion and reasons to change
 
-1. Before coding, identify who owns the rule, state, dependency and effect. If one class would change for unrelated reasons, consider separate responsibilities, even with one implementation each.
+1. Before coding, identify who owns the rule, state, dependency and effect. Responsibilities with materially different change drivers MUST be separated at an appropriate boundary, even when each has only one implementation.
 2. Keep related state and rules together. Expose only the operations consumers need. Represent states and transitions clearly; do not add a state-machine framework just to remove flags.
 3. Prefer composition to inheritance. A subtype must behave as its consumers expect, not merely reuse code. Make dependencies visible and separate construction from ordinary use. A parameter bag does not fix excessive dependencies.
 

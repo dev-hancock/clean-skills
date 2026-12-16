@@ -18,10 +18,11 @@ Write code that another developer can understand, change and verify without gues
 # Instructions
 
 1. Read the affected code and the contracts it must satisfy. Identify what must change and what must stay the same.
-2. Read the complete operation. Can a reader explain what it does without decoding every expression? If not, compare a clearer version that names meaningful decisions, transformations and recovery steps.
-3. Check that the proposed code preserves results, errors, evaluation order, state changes, cancellation, resource lifetime and synchronization where applicable.
-4. Use the repository's established conventions and existing capabilities. Do not invent another framework or force a pattern merely to satisfy a principle.
-5. Stop when the assigned change is clear, correct and supported by relevant evidence. Do not turn a local task into a full codebase audit.
+2. SLAP and DRY are mandatory from analysis through implementation and review, alongside Clean Design's KISS, YAGNI and SOLID. MUST denotes a requirement; MUST NOT a prohibition; SHOULD a default with justified exceptions; MAY an optional technique. Choice of technique does not make a principle optional.
+3. Each method, including extracted helpers, MUST operate at a consistent, appropriate abstraction level. Orchestration MUST make meaningful stages, decisions and effects understandable without unnecessary mechanics; correctness boundaries MUST remain clear. Assess the complete operation and MUST NOT merely relocate complexity. Extraction MAY clarify intent but is not mandatory for each expression. See [readability](references/readability.md).
+4. Shared knowledge and cohesive behaviour MUST have an appropriate authoritative representation and MUST NOT be unnecessarily duplicated. MUST NOT couple coincidentally similar code with different meanings or owners. Assess simplicity across the complete implementation, not by line count.
+5. MUST preserve required results, errors, evaluation order, state changes, cancellation, resource lifetime and synchronization. Use established conventions and capabilities; MUST NOT invent a framework or force a pattern merely to satisfy a principle.
+6. During implementation and existing review, MUST assess the resulting methods, classes and boundaries and resolve material violations introduced or exposed within authorised scope. An unavoidable departure MUST have a concrete, defensible justification; convenience, effort and passing checks are insufficient. An implementation with an unresolved material violation MUST NOT be considered complete unless a justified exception has been established. Do not expand into an unrelated codebase audit. See [review standards](references/review-standards.md).
 
 # Reference Material
 

@@ -17,12 +17,12 @@ Choose the simplest complete design that makes the required behaviour easy to un
 
 # Instructions
 
-1. Identify what the proposed code must do and who uses it. If unrelated rules change for different reasons, consider giving them different owners.
-2. Compare the simplest complete solution with any proposed extra structure. What does that structure protect, simplify or make easier to change? What new work does it impose?
-3. Distinguish a local helper from a new architectural boundary. A helper can clarify a single caller. A new service or interface needs a real responsibility, dependency or supported variation.
-4. When a smell suggests a problem, inspect the actual callers, effects and change cost. Do not treat a smell or principle name as proof of a defect.
-5. Compare the whole operation, including the failure path. Prefer the clearest alternative that preserves the agreed behaviour. Keep simple operations direct.
-6. Resolve material design issues within the authorised change. Stop when more structure adds only navigation or cost. Do not rewrite unrelated code.
+1. From analysis through implementation and review, designs MUST apply KISS, YAGNI and SOLID together, alongside Clean Code's SLAP and DRY. MUST denotes a requirement; MUST NOT a prohibition; SHOULD a default with justified exceptions; MAY an optional technique. Choosing how to comply does not make a principle optional.
+2. KISS: the complete implementation MUST be the simplest solution satisfying established requirements and correctness guarantees. MUST NOT add unnecessary indirection, configuration, layers, dependencies or complexity, or trade correctness or maintainability for fewer lines.
+3. YAGNI: every capability, abstraction and mechanism MUST address an established requirement or engineering necessity, including safety, security and reliability. MUST NOT add functionality, extension points, configuration or infrastructure for hypothetical needs alone.
+4. SOLID: methods, classes and modules MUST have cohesive responsibilities, separating materially different change drivers at an appropriate boundary. Designs MUST support established variation without unnecessary changes to unrelated responsibilities; substitutes MUST preserve behavioural contracts and invariants; consumers MUST NOT depend on unneeded capabilities; and dependencies MUST preserve established boundaries without coupling high-level policy to inappropriate low-level details. See [SOLID](references/solid.md).
+5. Resolve tensions using the simplest cohesive solution that preserves requirements and guarantees: MUST NOT use SLAP to justify fragmentation, OCP speculative extensibility, DRY unrelated coupling, or DIP an interface for every class. A private helper MAY clarify one caller; a new service or interface needs a real responsibility, dependency or supported variation.
+6. During implementation and existing review, MUST assess the complete result and resolve material violations introduced or exposed within authorised scope. An unavoidable departure MUST have a concrete, defensible justification; convenience, effort and passing checks are insufficient. MUST NOT consider an implementation complete with an unresolved material violation unless a justified exception has been established. Do not rewrite unrelated code or add a review phase.
 
 # Reference Material
 

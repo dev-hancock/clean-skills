@@ -53,17 +53,11 @@ Evaluate the resulting implementation as a coherent design, not merely as a coll
 
 ### Functions and orchestration
 
-Inspect whether the main execution path communicates its purpose at a consistent level of abstraction.
+Inspect the main path and its helpers as a complete implementation, not just the first extracted block. Apply the SLAP assessment in [review standards](review-standards.md#engineering-findings), including visible stages, shared behaviour and the trade-off between clarity and navigation.
 
-Investigate functions that combine retrieval, policy decisions, substantial transformations, external effects, resource management and recovery details without a clear organisation.
+Investigate functions that combine retrieval, policy decisions, substantial transformations, external effects, resource management and recovery details without a clear organisation. Determine whether named operations clarify intent while preserving ownership, ordering and correctness.
 
-Determine whether named operations would make the intent clearer while preserving ownership, ordering and correctness.
-
-Private methods are legitimate abstraction boundaries when they express cohesive operations, even when they have only one caller.
-
-Do not require additional types or interfaces when meaningful function-level decomposition is sufficient.
-
-Use [readability guidance](readability.md).
+Private methods are legitimate abstraction boundaries when they express cohesive operations, even with one caller. Do not require additional types or interfaces when function-level decomposition is sufficient. Use [readability guidance](readability.md).
 
 ### Responsibilities and ownership
 
@@ -107,7 +101,7 @@ Do not require a separate report for every gate or mechanically enumerate every 
 
 For general reviews, disclose meaningful assessment coverage and limitations.
 
-For implementation approval, material failures of applicable engineering gates may prevent acceptance independently of behavioural test results.
+For implementation approval, unresolved material violations of mandatory principles introduced or exposed within authorised scope MUST prevent completion unless a justified exception has been established, independently of behavioural test results. See [acceptance](review-standards.md#acceptance-and-blocking-findings).
 
 For focused source-only reviews, missing executable evidence limits runtime conclusions but does not invalidate structural findings.
 

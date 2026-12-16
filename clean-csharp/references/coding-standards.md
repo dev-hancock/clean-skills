@@ -6,7 +6,7 @@ Apply language correctness rules within the requested scope. Naming, formatting 
 
 - MUST preserve existing behaviour and public contracts unless the requirement intentionally changes them.
 - Prioritise maintainability, readability and correctness over brevity. Prefer explicit code over clever code and statically typed solutions over reflection-based or magic frameworks.
-- MUST honour repository analysers, nullable settings, `.editorconfig` and build rules. Apply warnings-as-errors when configured or explicitly required; investigate diagnostics rather than suppressing them merely to pass.
+- Honour repository analysers, nullable settings, `.editorconfig` and build rules, including configured warnings-as-errors. Assess each diagnostic against actual contracts and behaviour; do not change correct code or suppress a warning merely to pass. Use the narrowest justified suppression allowed by repository policy for an unavoidable false positive, and explain why; do not disable a rule globally for an isolated finding.
 - MUST NOT upgrade frameworks, packages or language versions solely for style. Check actual framework/API support before using modern features.
 - Use the [operating rules](../SKILL.md#operating-rules). Report conflicts with controlling repository instructions rather than silently weakening an approved rule or changing unrelated code.
 - MUST denotes correctness, compatibility or controlling policy requirements; style defaults allow justified exceptions. Do not use language guidance to introduce domain roles or framework dependencies.
@@ -26,7 +26,7 @@ Apply language correctness rules within the requested scope. Naming, formatting 
 | Type parameter | `T`, `TValue`, `TKey` or another descriptive `T`-prefixed name |
 
 - Prefer the `Async` suffix for task-returning asynchronous operations; preserve externally fixed interface, override and framework names. Follow established conventions for asynchronous streams and event handlers.
-- Use positive, meaningful boolean names such as `IsActive`, `HasLicenses`, `CanDelete` and `ShouldRetry`.
+- Use positive, meaningful boolean names such as `IsActive`, `HasLicenses`, `CanDelete` and `ShouldRetry`. Prefer established `TryGet` and `TryParse` conventions when an operation reports success and produces a value; use nullable annotations that accurately express its contract.
 - Use plural collection names such as `Devices`, `Licenses` and `Specifications`.
 - Use domain terminology and names that disclose significant effects. Preserve externally defined names unless their contract is intentionally changed.
 
@@ -88,10 +88,11 @@ Fallback order when no repository convention applies:
 - Prefer switch expressions, property patterns, relational patterns and list patterns when they improve readability and the configured language version supports them.
 - Use lambdas when they improve readability: LINQ, delegates, event handlers and simple projections. Prefer named methods when the logic becomes substantial.
 - Keep straightforward control flow and cohesive functions. Do not extract pass-through helpers or introduce a feature merely to demonstrate modern syntax.
+- Preserve required interface, override and framework delegate signatures when addressing diagnostics. Mark intentionally unused parameters using applicable C# and repository conventions where compatible with callers and contracts; never add meaningless usage to silence a warning. Do not add artificial instance state to satisfy a static-method recommendation. Consider explicit interface implementation when it accurately expresses ownership and preserves discovery and caller compatibility; otherwise retain the required implementation and use a justified, scoped suppression if necessary.
 
 ## LINQ and mapping
 
-- Prefer clear declarative LINQ for collection operations. Keep inline predicates and selectors simple. When an in-memory projection combines nested constructors, collection filtering/projection and switch-based conversions, extract named transformations before writing the handler; use intermediate values for distinct concepts.
+- Prefer clear declarative LINQ for collection operations. Format multi-stage pipelines vertically when consistent with repository conventions. Keep simple predicates and selectors inline; consider named transformations or intermediate values when nested construction, filtering, projection or conversion obscures the main sequence. Apply [Clean Code readability](../../clean-code/references/readability.md) without mechanical extraction.
 - For substantial, stateless mapping, prefer a feature-local `internal static` mapper with descriptive operations such as `ToView`, `ToDto`, `ToRequest` or `ToResponse`. Use private static helpers for a smaller local transformation or for component/representation conversions; keep trivial projections inline. A dedicated type needs a cohesive responsibility, not an arbitrary complexity threshold.
 - Prefer method groups (`items.Select(ItemMapper.ToView)`) when an existing named method expresses the transformation and delegate semantics are equivalent. A simple lambda is equally suitable when clearer; do not extract one-line forwarding methods just to use a method group.
 - Keep mapping deterministic and free of I/O, hidden state or unrelated domain decisions. Do not introduce DI or interfaces for a dependency-free transformation. Reuse established mapping capabilities where appropriate. See deterministic transformations.

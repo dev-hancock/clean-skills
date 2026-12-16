@@ -2,7 +2,7 @@
 
 ## Engineering findings
 
-Behaviour, readability, design and architecture are distinct concerns. Passing tests do not establish maintainability. Source can establish a real structural defect without a runtime failure. A preference, pattern name, size limit or unfamiliar technique is not proof of a defect.
+Behaviour, readability, design and architecture are distinct concerns. Compilation, passing tests and formatter compliance are necessary where required but do not establish implementation quality. For Single Level of Abstraction Principle (SLAP) assessment, inspect the actual caller and extracted methods as a complete implementation: check consistent levels within each method, visible meaningful stages, concealed or relocated complexity, cohesive duplicated behaviour and the cost of added navigation. Consider relevant correctness boundaries and failure paths; use [readability](readability.md). Reduced method length, nesting or cyclomatic complexity alone does not establish a successful refactoring. Source can establish a real structural defect without a runtime failure. A preference, pattern name, size limit or unfamiliar technique is not proof of a defect.
 
 ## Evidence and materiality
 
@@ -27,7 +27,7 @@ Severity is impact; confidence is strength of evidence. Neither alone decides ac
 
 ## Acceptance and blocking findings
 
-Compare the result to agreed requirements, approved decisions, applicable standards, affected contracts and the stated quality objective. A structural defect can block a structural refactoring even when behaviour is preserved. Missing evidence for a required guarantee blocks unconditional approval but is not automatically a proven defect. Do not block on unrelated historical issues, subjective preferences or optional improvements. Do not invent requirements to eliminate a risk.
+Compare the result to agreed requirements, approved decisions, applicable standards, affected contracts and the stated quality objective. Existing implementation and review MUST assess applicable SLAP, DRY, KISS, YAGNI and SOLID principles; material violations are findings, not stylistic suggestions. An implementation MUST NOT be considered complete with an unresolved material violation introduced or exposed within its authorised scope unless an unavoidable departure has a concrete, defensible justified exception. Convenience, effort and passing checks are insufficient. Compilation, tests, static analysis and formatting supplement judgement; they do not establish principled design. Missing evidence for a required guarantee blocks unconditional approval but is not automatically a proven defect. Do not block on unrelated historical issues, subjective preferences or optional improvements. Do not invent requirements or add review phases.
 
 ## Source-only reviews
 

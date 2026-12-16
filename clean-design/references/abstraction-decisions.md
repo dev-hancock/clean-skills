@@ -4,7 +4,7 @@
 
 First ask: what does this class own? Which rule, state, external effect or lifetime would cause it to change? If unrelated concerns share an owner only because it was convenient, separate them. A concrete class or module can be enough.
 
-Then ask a different question: does that owner need an interface, factory or extra layer? Add one if it protects a real boundary, makes an actual dependency easier to change or supports an approved variation. Do not require two implementations, but do not invent future consumers. Preserve genuine existing boundaries. SOLID is a set of trade-offs, not a target number of types.
+Then ask a different question: does that owner need an interface, factory or extra layer? Add one if it protects a real boundary, makes an actual dependency easier to change or supports an approved variation. Do not require two implementations, but do not invent future consumers. Preserve genuine existing boundaries. SOLID principles MUST be applied together, not reduced to a target number of types.
 
 ## Deterministic transformations
 

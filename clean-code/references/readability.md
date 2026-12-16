@@ -7,9 +7,10 @@
 - Avoid vague names (`data`, `thing`, `manager`, `utils`), misleading synonyms and unexplained numbers. Avoid names that unnecessarily repeat their surrounding context or encode a collection's current type.
 - Prefer positive, accurate conditions such as `CanRetry`. Do not hide a costly query behind a cheap-looking property. Follow the project's language conventions.
 
-## Functions: one meaningful level of intention
+## Functions: Single Level of Abstraction Principle (SLAP)
 
-- Give the method one coherent job. Make the important decisions and effects easy to see. Keep parsing, SQL and response construction out of the main path when their details obscure the job.
+- Every method, including an extracted helper, MUST have a consistent, appropriate level of abstraction. High-level methods MUST communicate meaningful stages, decisions and effects without unnecessary subordinate mechanics; guarantees MUST remain understandable where they matter. Extraction is a technique, not a mandate for every expression or a substitute for assessing the complete result.
+- Consider extracting a cohesive, independently understandable operation when it clarifies the caller: a meaningful compound predicate, parsing or validation, object construction, transformation, repeated collection processing, filtering or selection, a callback with multiple responsibilities, or a distinct configuration stage. Keep important decisions and effects visible; do not hide unexpected side effects behind predicate names.
 - Prefer clear return values, cohesive parameters and early exits where they simplify the logic. A parameter object must represent a real concept, not hide an awkward signature.
 - Make significant mutations and I/O explicit. Use named choices for distinct operations; do not ban an obvious flag such as `includeArchived`. Handle all required cases and give meaningful units and limits names when confusion could cause a bug.
 
@@ -19,11 +20,11 @@ A simple property projection belongs inline. A nested projection that filters, b
 
 ## Abstraction and reading flow
 
-1. Read the whole enclosing operation. Can a maintainer follow what it does without interpreting every mechanical detail?
-2. Compare a complete alternative. Name non-trivial decisions, construction, effects and recovery if doing so clarifies the main path. Do not stop after extracting one block when other material problems remain.
-3. A private helper with one caller can be valuable. Opening a helper to see HOW something works is different from having to open it to understand WHAT happens. Do not keep everything inline just to avoid another method.
-4. Keep important policy, evaluation order, short-circuiting, side effects, locks, exceptions, cancellation, atomicity and resource ownership/lifetimes visible where the caller needs them. Reject alternatives that change these guarantees without approval.
-5. Retain straightforward code. Do not introduce empty forwarding methods, arbitrary size limits or extra layers for a local extraction. Judge the whole resulting method and helpers, including the failure path.
+1. Read the complete operation, including failure paths. Keep relevant prerequisites, decisions, preparation, effects and outcomes visible as meaningful stages; subordinate mechanics should not obscure them. Simple, meaningful conditions can remain inline.
+2. After an extraction, reassess the caller and each extracted method for an appropriate, consistent level of abstraction. Examine helpers for mixed levels, concealed independent stages and clearer ways to express their internal operations. Different methods may operate at different levels; transitions should be meaningful. Resolve material deficiencies within the authorised scope rather than merely relocating complexity or stopping at the first improvement.
+3. A private helper with one caller can be valuable. Opening a helper to see HOW something works is different from having to open it to understand WHAT happens. Do not hide several independently meaningful stages in a broad helper merely to shorten its caller.
+4. Keep important policy, evaluation order, short-circuiting, side effects, locks, exceptions, cancellation, atomicity and resource ownership/lifetimes visible where the caller needs them. Preserve behaviour and these guarantees unless a change is authorised.
+5. Compare the complete result, including helpers and shared behaviour, against the added navigation. Retain straightforward, closely related statements when separation adds navigation rather than clarity. Avoid extraction merely to shorten a method, trivial forwarding, arbitrary size limits, speculative abstractions, or new interfaces or classes where cohesive private methods suffice. Stop when further decomposition brings no material improvement.
 
 A structural defect can be real without a failed runtime test. Establish its actual maintenance or comprehension cost; do not invent defects from style preferences.
 
@@ -33,7 +34,7 @@ Use [successive refinement](../examples/successive-refinement.md) for non-trivia
 
 ## Duplication
 
-Remove repeated knowledge that must change together. Similar text may implement different policies; do not couple them merely to remove lines. Look for conflicting defaults, repeated decisions and parallel data that must stay in sync.
+Shared knowledge and cohesive behaviour MUST have an appropriate authoritative representation and MUST NOT be unnecessarily duplicated. A shared local implementation MAY express a common subordinate responsibility when it preserves semantics and clarifies callers. Similar text may implement different policies or responsibilities; MUST NOT couple them merely to remove lines. Look for conflicting defaults, repeated decisions and parallel data that must stay in sync.
 
 ## Comments
 
@@ -41,8 +42,10 @@ Explain the reason, constraint, protocol, unit or surprising behaviour the code 
 
 ## Formatting and source organization
 
-Follow configured formatting and established file structure. Keep related code near its use when practical. Do not split a class to meet a line count or reformat unrelated code in a focused change.
+Follow repository formatting conventions and established file structure. Use whitespace to reveal meaningful stages, such as preparation, validation, construction, invocation, state changes, transformation and result production; do not insert blank lines mechanically. For multiline declarations, invocations and construction, prefer one parameter, argument or property per line where the language and repository conventions permit. Keep genuinely simple expressions compact. Automated formatting alone does not establish semantic readability.
+
+Keep related code near its use when practical. Do not split a class to meet a line count or reformat unrelated code in a focused change.
 
 ## Review prompts
 
-What does this operation do? What can change state? What happens on failure? Which extra files must a maintainer open just to understand it? Does the proposed change make those answers clearer?
+Inspect actual source during implementation and review. Can the caller's purpose and meaningful stages be understood without decoding subordinate details? Do the caller and each extracted method have appropriate, consistent levels of abstraction? Has a helper concealed independent stages or merely moved complexity? Is cohesive shared behaviour unnecessarily duplicated? Would extraction improve the complete implementation or add needless navigation? Consider effects, failures and guarantees as well as whitespace. Correct material readability problems within the authorised implementation scope; do not start an unrelated refactoring or repeated review cycle for minor preferences.

@@ -9,7 +9,7 @@ Use idiomatic, readable C# and correct .NET runtime semantics. This skill provid
 
 ## Operating rules
 
-Inspect scoped source and relevant project configuration (target framework, language version, nullable settings, `.editorconfig`, analysers, SDK/test runner). Reuse known evidence; do not inspect every manifest by default. Preserve authorised behaviour and public contracts. Follow controlling repository conventions, including formatting and tooling; disclose material conflicts. Do not upgrade versions, install packages or introduce a framework to satisfy this guide. A review does not authorise edits or commands with write effects.
+Inspect scoped source and relevant project configuration (target framework, language version, nullable settings, `.editorconfig`, analysers, SDK/test runner). Reuse known evidence; do not inspect every manifest by default. C# and .NET implementation MUST apply the mandatory SLAP and DRY rules in Clean Code, KISS, YAGNI and SOLID in Clean Design, and established architectural boundaries; use language and runtime semantics to preserve their guarantees. Preserve authorised behaviour and public contracts. Follow controlling repository conventions, including formatting and tooling; disclose material conflicts. Do not upgrade versions, install packages or introduce a framework to satisfy this guide. A review does not authorise edits or commands with write effects.
 
 Use the smallest applicable reference:
 
