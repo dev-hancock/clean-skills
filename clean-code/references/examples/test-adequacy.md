@@ -42,4 +42,4 @@ These scenarios use deterministic controlled failures and assert the observable 
 
 ## Assessment
 
-The original test is a confirmed evidence gap for sequential idempotency, not a confirmed production defect. The replacement scenarios are stronger test designs but still unexecuted. If source independently establishes duplicate writes contrary to the contract, report the concrete contradiction separately. A passing run of the weak test does not resolve the gap. Select the least expensive test level capable of establishing each real obligation.
+The original test is a confirmed evidence gap for sequential idempotency, not a confirmed production defect. The replacement scenarios are stronger test designs but still unexecuted. If source independently establishes duplicate writes contrary to the contract, report the concrete contradiction separately. A passing run of the weak test does not resolve the gap. Even adequate behavioural tests do not establish compliance with mandatory structural rules; assess those separately using source evidence. Select the least expensive test level capable of establishing each real obligation.

@@ -6,7 +6,7 @@ Sources: [Clean code](https://refactoring.guru/refactoring/what-is-refactoring),
 
 Refactoring changes internal structure without intentionally changing externally observable behaviour. New implementation is not refactoring; apply the same design judgement prospectively without manufacturing a before state. Bug fixes and feature additions intentionally change behaviour and must be distinguishable from structural edits.
 
-Refactor when a structural obstacle makes the requested change risky, when review identifies a meaningful defect in maintainability, or when a scoped debt-reduction task is authorised. Leave unrelated code alone unless a necessary prerequisite is identified. Prefer small local improvements during delivery to a speculative redesign.
+Refactor when a structural obstacle makes the requested change risky, when review identifies a meaningful defect in maintainability, or when a scoped debt-reduction task is authorised. Leave unrelated code alone unless a necessary prerequisite is identified. Resolve material violations throughout the authorised scope; prefer the simplest compliant design to speculative redesign or minimum-diff changes.
 
 Assess debt by consequence: change frequency, failure risk, duplication of authoritative knowledge, lack of feedback, dependency friction and cost of remediation. Prioritise recurring or high-impact debt over superficial style. Record significant deferred debt with location, impact and a sensible next action; do not invent tickets or files. A conscious short-term compromise should have a reason and a feasible exit, not just a TODO.
 
@@ -22,7 +22,7 @@ Assess debt by consequence: change frequency, failure risk, duplication of autho
 2. Make one coherent structural transformation at a time. Preserve existing entry points or introduce a compatibility bridge where necessary; avoid temporary dead paths in the finished code.
 3. Compile and run targeted tests after meaningful steps; inspect callers and the resulting dependencies. Stop or correct regressions before continuing.
 4. Keep intentional behaviour changes distinguishable in the diff. Do not silently change validation, nullability, exception/result conventions, concurrency or performance-sensitive semantics as part of a refactor.
-5. Evaluate the resulting design against the original problem. If it is harder to understand or change, choose a simpler alternative. Do not discard unrelated user edits.
+5. Evaluate the complete resulting design and subordinate methods against all applicable mandatory principles, not only the first improvement. If a simpler compliant alternative exists, choose it. Do not discard unrelated user edits.
 
 ## Compatibility and scope
 

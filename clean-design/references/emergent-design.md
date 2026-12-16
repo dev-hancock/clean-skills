@@ -25,4 +25,4 @@ Refactoring is only behaviour-preserving within an agreed observable scope. Publ
 
 ## Stop criteria
 
-No unexplained new abstraction, stable tests/build, comprehensible primary flow, contracts accounted for, and no incidental code churn. Do not over-refine a completed small task merely because a theoretical design could be prettier.
+All applicable mandatory principles satisfied or justified exceptions established within scope, no unexplained new abstraction, credible required checks, visible primary flow, contracts accounted for, and no unrelated code churn. Do not over-refine a completed small task merely because a theoretical design could be prettier.

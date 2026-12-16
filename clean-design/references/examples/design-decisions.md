@@ -44,7 +44,7 @@ A direct mapping can be clearer than a class for each label. If independent pric
 
 ## Share Rules, Not Coincidences
 
-The maximum number of login attempts and maximum number of order items might both be five. Keep separate names and owners: those limits can change independently. If two places implement the SAME eligibility rule, consider one owner even when their code looks different.
+The maximum number of login attempts and maximum number of order items might both be five. Keep separate names and owners: those limits can change independently. If two places implement the SAME eligibility rule, that knowledge MUST have one authoritative owner even when their code looks different. Retain separately owned policies when their meanings or change drivers differ.
 
 ## Keep Temporary Data Local
 
@@ -64,7 +64,7 @@ If no other operation observes the field, local data avoids interference between
 
 ## Judge a Wrapper by Its Responsibility
 
-A same-layer forwarding store may be unnecessary if it adds no policy or contract. A thin adapter implementing an application-owned boundary can still be useful when it isolates a dependency or translates an external contract. Do not judge by the number of lines.
+A same-layer forwarding store that adds no responsibility, policy or contract is unnecessary; do not introduce one merely to relocate existing behaviour. A thin adapter implementing an application-owned boundary can still be useful when it isolates a dependency or translates an external contract. Do not judge by the number of lines.
 
 ## Distinguish Messages from Domain State
 

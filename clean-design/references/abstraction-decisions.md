@@ -8,7 +8,7 @@ Then ask a different question: does that owner need an interface, factory or ext
 
 ## Deterministic transformations
 
-- Keep trivial projections inline when consistent with the caller's abstraction level. A named private function can express a nontrivial local transformation; for nested mapping or several representations, a feature-local mapper may be suitable.
+- Keep trivial projections inline when consistent with the caller's abstraction level. Encapsulate a distinct transformation at a lower abstraction level than its caller. A named private function may be sufficient; for nested mapping or several representations, a feature-local mapper may be suitable.
 - Name it for its result. Keep it near the feature that owns the destination. Prefer a pure function or stateless module where no state or dependencies are needed.
 - A deterministic transformation returns a result from its inputs. Do not add I/O, service lookup, hidden mutation or unrelated business decisions. Keep business rules with their owner; output-specific filtering and formatting may belong to the mapper.
 - Do not add dependency registration, interfaces, factories, base classes or mapping packages solely to name a transformation. Preserve null/unknown values, filtering, order, errors, dependency direction and query execution location.
@@ -21,17 +21,17 @@ Then ask a different question: does that owner need an interface, factory or ext
 
 ## Local operations versus architectural boundaries
 
-A private helper names a local concept. It does not need multiple callers or an independently changing reason. An interface, layer or service must serve a present engineering purpose; one implementation or consumer does not disqualify it. Compare the complete caller and helper, including effect order and failure behaviour. See Clean Code's reading-flow guidance.
+A private helper can encapsulate a subordinate responsibility without multiple callers or an independently changing reason. Apply Clean Code's mandatory SLAP rules: keep the primary sequence visible at its owner, encapsulate lower-level responsibilities and reject wrappers that merely relocate it. Distinct nested orchestration and meaningful execution boundaries remain valid. An interface, layer or service must serve a present engineering purpose; one implementation or consumer does not disqualify it. Compare the complete caller and helper, including effect order and failure behaviour. See Clean Code's reading-flow guidance.
 
 ## Worked examples
 
-Compare [meaningful abstraction](examples/meaningful-abstraction.md) and [unnecessary abstraction](examples/unnecessary-abstraction.md). Use the examples for judgement, not a prescribed shape.
+The primary skill requires reading both [meaningful abstraction](examples/meaningful-abstraction.md) and [unnecessary abstraction](examples/unnecessary-abstraction.md) before structural implementation, refactoring or review decisions. Apply Clean Code's required calibration as well. Use the examples for judgement, not a prescribed shape.
 
 ## Decision procedure
 
 1. Identify the responsibility, rule or failure that needs an owner.
-2. Find existing code and framework capabilities. Compare the smallest complete alternatives.
-3. For an extra boundary, name its actual consumers, dependency or lifetime and the cost of maintaining it. For a local extraction, explain what becomes easier to read.
+2. Find existing code and framework capabilities. Compare complete alternatives satisfying all mandatory principles within the authorised scope, not the smallest source diff.
+3. For an extra boundary, name its actual consumers, dependency or lifetime and the cost of maintaining it. For a local extraction, identify the responsibility and abstraction-level transition; do not require reuse or a separate type.
 4. Preserve agreed architecture and contracts. Record consequential choices through the active planning workflow; ordinary private methods need no decision document.
 
 ## Evidence supporting separation or abstraction

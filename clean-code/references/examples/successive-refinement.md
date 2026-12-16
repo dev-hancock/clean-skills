@@ -1,8 +1,8 @@
 # Worked Example — Successive Refinement of a Complete Operation
 
-This calibration uses pseudocode, not a prescribed template. Assume an existing import operation, an exclusive gate, a store and cleanup collaborators. No new service or boundary is required. `catch` handles the same failures in both versions; `finally` always attempts cleanup. Use the actual project's error and synchronization semantics in real code.
+Language-neutral calibration, not a template. Assume an existing import operation, exclusive gate, store and cleanup collaborators. The job ID is stable and effect-free. Rows are materialised eagerly. The clock is read only if the cancellation flag is false. The existing contract requires cleanup errors to propagate before wrapping the insert error; this is a behaviour-preservation constraint, not a general recommendation to mask failures.
 
-## Original
+## Non-compliant: mixed abstraction levels
 
 ```text
 import(job, cancellation):
@@ -30,13 +30,35 @@ import(job, cancellation):
         gate.release()
 ```
 
-The operation mixes three details with its main flow: deciding whether to skip, constructing rows and cleaning up a failed import. The gate, insert call and error boundary are important and must remain visible.
+The orchestration embeds eligibility calculation, row construction and failed-import cleanup mechanics. These distinct subordinate responsibilities are not at the same level as inserting and returning an outcome.
 
-## First Candidate — Partial Refinement
+## Partial refinement — still non-compliant
 
-Extract only `releaseFailedImport(job.id)`. The catch becomes easier to read, but eligibility and row construction still distract from the main flow. Do not judge the full opportunity using this partial candidate alone.
+```text
+import(job, cancellation):
+    await gate.acquire(cancellation)
+    try:
+        if job.cancelled or job.deadline <= clock.now():
+            return false
 
-## Preferred Complete Candidate
+        rows = materialize:
+            for each line in job.lines:
+                if line is not blank:
+                    yield ImportRow(job.id, trim(line))
+
+        try:
+            await store.insert(rows, cancellation)
+            return true
+        catch error:
+            releaseFailedImport(job.id)
+            raise ImportFailed(job.id, error)
+    finally:
+        gate.release()
+```
+
+The cleanup helper (defined below) is meaningful, but eligibility calculation and row construction remain inline. One correct extraction does not establish SLAP compliance.
+
+## Compliant refinement
 
 ```text
 import(job, cancellation):
@@ -73,22 +95,53 @@ releaseFailedImport(jobId):
         completion.notifyFailure(jobId)
 ```
 
-## Compare the Whole Operation
+The owner directly exposes eligibility, preparation, persistence, recovery and outcome. Each helper implements a distinct subordinate responsibility. The eligibility decision itself, gate lifetime and failure policy remain visible. Single-caller helpers are sufficient; no new type is needed. The exact decomposition is not mandatory when another structure meets the same rules.
 
-The main path now reads as acquire, skip if necessary, construct rows, insert and recover. A reader can understand WHAT happens without opening the helpers, and can inspect HOW a particular step works when changing it. The helpers have one caller; reuse is not required.
+## Non-compliant alternative — relocated orchestration
 
-Check these guarantees before accepting a similar refactor:
+```text
+import(job, cancellation):
+    await gate.acquire(cancellation)
+    try:
+        return await importWithinGate(job, cancellation)
+    finally:
+        gate.release()
 
-- The job ID is stable and reading it has no effects. Otherwise preserve its original evaluation.
-- The clock is read only when needed. Rows are fully constructed before entering the inner try; no lazy evaluation is introduced.
-- The same cancellation signal reaches the same operations. The gate is held across the same work and is released only after successful acquisition.
-- Removal precedes reservation release; notification is attempted even if release fails. If cleanup fails, its error still propagates rather than being replaced by a new wrapper.
-- The insert error is wrapped only after successful cleanup. No new cancellation policy is introduced.
+importWithinGate(job, cancellation):
+    if shouldSkip(job):
+        return false
 
-## Decision
+    rows = createImportRows(job)
 
-Prefer the complete candidate because it clarifies both success and failure without a new component or dependency. This is a supported engineering preference, not automatic proof of a material defect or runtime equivalence.
+    try:
+        await store.insert(rows, cancellation)
+        return true
+    catch error:
+        releaseFailedImport(job.id)
+        raise ImportFailed(job.id, error)
+```
 
-Stop here. Wrapping the insert, gate acquisition or `return true` would only add navigation. Do not hide the gate or invent another architecture to shorten the method.
+Assume the helpers are unchanged from the compliant example and `importWithinGate` has no independent contract, callers or execution policy. The additional layer hides the primary sequence without adding a distinct responsibility. Retain the sequence in its owner. Do not wrap the insert or return values simply to add names.
 
-Use [readability](../readability.md) to judge the full original and candidate in real code.
+## Legitimate nested orchestration
+
+```text
+importBatch(jobs, cancellation):
+    outcomes = []
+    for each job in jobs:
+        outcomes.add(await import(job, cancellation))
+    return outcomes
+```
+
+Assuming the established batch contract processes sequentially and stops on error, batch coordination and individual import are different operations. Neither merely relocates the other's responsibility. Each job retains its own gate lifetime. This is not a proposed feature for the single-import operation.
+
+## Behavioural checks
+
+- The clock is read only when needed. Rows are fully constructed before the inner try; no lazy evaluation is introduced.
+- Cancellation reaches the same operations; the gate encloses the same work and is released only after acquisition.
+- Removal precedes reservation release; notification is attempted even if release fails. Cleanup failure retains its established precedence; wrapping occurs only after successful cleanup.
+- No new error or cancellation policy is introduced.
+
+The mixed levels and relocated sequence are structural violations under the stated assumptions. Tests establish behavioural evidence, not the structural classification. The examples are illustrative and unexecuted.
+
+See [readability](../readability.md).

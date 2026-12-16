@@ -26,6 +26,6 @@ archive(document):
 
 ## Decision
 
-Prefer the candidate. The main effect is visible without following nested conditions. Keep short-circuit evaluation: do not inspect completeness when the document is locked. The save, return values and error propagation are unchanged. No helper or additional type is needed.
+Both implementations can satisfy SLAP: the conditions and effect express the archive operation directly. Prefer the guard-clause candidate for its visible main path; this choice is not itself a mandatory extraction rule. Keep short-circuit evaluation: do not inspect completeness when the document is locked. The save, return values and error propagation are unchanged. No helper or additional type is needed.
 
 Use [readability](../readability.md) to assess the actual caller.

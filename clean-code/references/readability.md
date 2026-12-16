@@ -9,32 +9,35 @@
 
 ## Functions: Single Level of Abstraction Principle (SLAP)
 
-- Every method, including an extracted helper, MUST have a consistent, appropriate level of abstraction. High-level methods MUST communicate meaningful stages, decisions and effects without unnecessary subordinate mechanics; guarantees MUST remain understandable where they matter. Extraction is a technique, not a mandate for every expression or a substitute for assessing the complete result.
-- Consider extracting a cohesive, independently understandable operation when it clarifies the caller: a meaningful compound predicate, parsing or validation, object construction, transformation, repeated collection processing, filtering or selection, a callback with multiple responsibilities, or a distinct configuration stage. Keep important decisions and effects visible; do not hide unexpected side effects behind predicate names.
-- Prefer clear return values, cohesive parameters and early exits where they simplify the logic. A parameter object must represent a real concept, not hide an awkward signature.
-- Make significant mutations and I/O explicit. Use named choices for distinct operations; do not ban an obvious flag such as `includeArchived`. Handle all required cases and give meaningful units and limits names when confusion could cause a bug.
+A method's responsibility determines its abstraction level, not its length or accessibility. Orchestration expresses the meaningful stages, decisions, effects and outcome of an operation. A cohesive subordinate operation implements one such stage; its mechanics are the details needed to fulfil that responsibility. A subordinate operation can itself coordinate distinct smaller operations.
+
+- Identify the method that owns the primary sequence. It MUST make that sequence understandable directly, including relevant prerequisites, decisions, preparation, effects and outcomes. It need not be public.
+- A distinct subordinate responsibility implemented at a lower level MUST be expressed as a named operation at its owning boundary. Examples include resolving a usable resource, interpreting a representation, constructing a nontrivial result, evaluating an eligibility rule or applying recovery. These are responsibility examples, not unconditional extraction rules. A short implementation or single caller is not a reason to reject a necessary abstraction.
+- Keep straightforward expressions, direct decisions and assignments inline when they express the caller's responsibility. Do not extract every guard, invocation, return or property access. Keep significant mutations and I/O visible; do not conceal effects behind predicate names.
+- MUST NOT move the primary sequence into a helper merely to leave a shorter wrapper. A separate orchestration layer needs a distinct responsibility, contract or execution boundary (for example batch coordination, a reusable transaction executor or a framework entry point). Do not flatten legitimate nested operations.
+- Use clear return values, cohesive parameters and meaningful names. A parameter object must represent a real concept. Keep the outcome with its owner; do not return a boolean from a helper whose only successful result is unconditional true.
 
 ## Expression complexity and abstraction levels
 
-A simple property projection belongs inline. A nested projection that filters, branches, builds objects and converts representations may deserve a named function. A query handler should make retrieval and transformation visible. A private function is enough unless the transformation has a larger, separate responsibility. See Clean Design's abstraction decisions for that case.
+A simple property projection belongs inline. A nested projection that filters, branches, builds objects and converts representations is a distinct transformation when embedded in higher-level query orchestration; encapsulate it at the appropriate boundary. A private function is enough unless the transformation has a larger, separate responsibility. See Clean Design's abstraction decisions.
 
 ## Abstraction and reading flow
 
-1. Read the complete operation, including failure paths. Keep relevant prerequisites, decisions, preparation, effects and outcomes visible as meaningful stages; subordinate mechanics should not obscure them. Simple, meaningful conditions can remain inline.
-2. After an extraction, reassess the caller and each extracted method for an appropriate, consistent level of abstraction. Examine helpers for mixed levels, concealed independent stages and clearer ways to express their internal operations. Different methods may operate at different levels; transitions should be meaningful. Resolve material deficiencies within the authorised scope rather than merely relocating complexity or stopping at the first improvement.
-3. A private helper with one caller can be valuable. Opening a helper to see HOW something works is different from having to open it to understand WHAT happens. Do not hide several independently meaningful stages in a broad helper merely to shorten its caller.
-4. Keep important policy, evaluation order, short-circuiting, side effects, locks, exceptions, cancellation, atomicity and resource ownership/lifetimes visible where the caller needs them. Preserve behaviour and these guarantees unless a change is authorised.
-5. Compare the complete result, including helpers and shared behaviour: identify visible stages, responsibility ownership, encapsulation, dependency boundaries, independent change, duplication and understandable failures. Meaningful extraction MUST NOT be rejected solely for extra methods, lines or call depth; avoid trivial forwarding and mechanical extraction. Among solutions satisfying all principles and guarantees, select fewer mechanisms, dependencies and responsibilities.
+1. Read the complete operation, including failure paths. Identify meaningful stages and their owners. Distinguish what the operation does from how an individual stage works.
+2. Examine each stage for embedded subordinate mechanics. Encapsulate inconsistent levels, even if the block is small. After extraction, reassess the caller and every helper; do not stop after the first improvement.
+3. Follow the resulting call hierarchy. Opening a helper to understand HOW a stage works is different from opening it merely to discover WHAT the primary operation does. Consolidate wrappers that only relocate the sequence; retain independently meaningful nested operations.
+4. Preserve evaluation order, short-circuiting, effects, error precedence, cancellation, synchronisation, atomicity and resource lifetimes. Make correctness boundaries visible at their owner. Do not extract a boundary merely to shorten a method.
+5. Compare the complete implementation and shared behaviour. Separate shared subordinate operations from independently owned policies. Select the simplest solution satisfying all principles and guarantees; do not use method, line, type or call-depth counts as proxies for simplicity.
 
-A structural defect can be real without a failed runtime test. Establish its actual maintenance or comprehension cost; do not invent defects from style preferences.
+A demonstrated responsibility or abstraction-level violation is source evidence of a structural defect. Identify the conflicting responsibilities and their effect on comprehension or ownership. No runtime failure, reuse count or measured maintenance cost is required. Differences between compliant structures remain discretionary.
 
 ## Worked examples
 
-Use [successive refinement](examples/successive-refinement.md) for non-trivial comparisons. For specific questions see [reading flow](examples/reading-flow.md), [intention-revealing expressions](examples/intention-revealing-expressions.md) and [error handling](examples/error-handling.md). Clean Design's meaningful-abstraction example compares extraction and retention. Examples calibrate judgement; do not copy their decomposition mechanically.
+For structural implementation, refactoring and review, the primary skill requires [successive refinement](examples/successive-refinement.md), [reading flow](examples/reading-flow.md) and [error handling](examples/error-handling.md), together with Clean Design's meaningful-abstraction and unnecessary-abstraction examples. Load these before making or accepting structural decisions; perceived simplicity is not an exemption. For additional expression-specific guidance see [intention-revealing expressions](examples/intention-revealing-expressions.md). Examples calibrate judgement; do not copy their decomposition mechanically.
 
 ## Duplication
 
-Shared knowledge and cohesive behaviour MUST have an appropriate authoritative representation and MUST NOT be unnecessarily duplicated. A shared local implementation MAY express a common subordinate responsibility when it preserves semantics and clarifies callers. Similar text may implement different policies or responsibilities; MUST NOT couple them merely to remove lines. Look for conflicting defaults, repeated decisions and parallel data that must stay in sync.
+Shared knowledge and cohesive behaviour MUST have an appropriate authoritative representation and MUST NOT be unnecessarily duplicated. When distinct policies share the same cohesive subordinate behaviour, consolidate that behaviour at its appropriate owner while keeping the policies independent. Similar text may implement different policies or responsibilities; MUST NOT couple them merely to remove lines. Look for conflicting defaults, repeated decisions and parallel data that must stay in sync.
 
 ## Comments
 

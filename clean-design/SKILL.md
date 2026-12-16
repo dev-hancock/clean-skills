@@ -26,13 +26,19 @@ Choose the simplest complete design that makes the required behaviour easy to un
 
 # Reference Material
 
-Read the reference that helps settle the current design decision. Do not load the entire catalogue.
+## Required abstraction calibration
+
+For any task that designs, implements, refactors or reviews method structure, orchestration, responsibility allocation or shared behaviour, MUST read both [meaningful abstraction](references/examples/meaningful-abstraction.md) and [unnecessary abstraction](references/examples/unnecessary-abstraction.md) before deciding on the structure or its compliance. A complete-class, method or operation refactoring or engineering-principle assessment always triggers this requirement. MUST also apply Clean Code and its required worked-example calibration for these tasks.
+
+Use the current example contents; reuse them when already loaded in the implementing or reviewing agent's current context. Do not make loading conditional on perceived difficulty, uncertainty or the expected size of a change. If a required example is unavailable, disclose the limitation and apply the primary rules. The examples calibrate responsibility and abstraction decisions; they do not prescribe a call graph, extraction count or implementation pattern.
+
+For tasks unrelated to structural design, select relevant references only. Do not load the entire catalogue or introduce a separate workflow stage.
 
 | If you need to... | Read |
 | --- | --- |
 | Decide what belongs together | [Class design](references/design.md) |
 | Decide whether to extract a helper, interface or service | [Abstraction decisions](references/abstraction-decisions.md) |
-| Compare concrete alternatives | [Meaningful abstraction](references/examples/meaningful-abstraction.md), [unnecessary abstraction](references/examples/unnecessary-abstraction.md), or [design decisions](references/examples/design-decisions.md) |
+| Design, refactor or review structural responsibilities (required calibration) | [Meaningful abstraction](references/examples/meaningful-abstraction.md) and [unnecessary abstraction](references/examples/unnecessary-abstraction.md); [design decisions](references/examples/design-decisions.md) for additional context |
 | Apply a structural change safely | [Refactoring decisions](references/refactoring-decisions.md) and [verification](references/verification.md) |
 | Improve a design as you work | [Successive refinement](references/emergent-design.md) |
 | Understand a specific design principle | [SOLID](references/solid.md) or [preventative design](references/preventative-design.md) |

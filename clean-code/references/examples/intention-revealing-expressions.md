@@ -1,6 +1,6 @@
 # Worked Example — Name a Meaningful Decision
 
-## Original
+## Non-compliant: eligibility mechanics embedded in scheduling
 
 ```text
 paidAt = order.paidAt
@@ -10,7 +10,7 @@ if paidAt exists
     shipment.schedule(order)
 ```
 
-## Candidate
+## Compliant: named eligibility decision
 
 ```text
 if canScheduleShipment(order):
@@ -27,7 +27,7 @@ Both versions obtain the payment timestamp once.
 
 ## Decision
 
-The name explains eligibility rather than how the condition is calculated. Preserve short-circuit evaluation, the clock access and the meaning of an empty item collection. Do not read the clock earlier or evaluate a condition twice without authority.
+In a scheduling operation, the compound rule is a distinct subordinate responsibility and MUST be encapsulated. The name explains eligibility rather than how the condition is calculated. Preserve short-circuit evaluation, the clock access and the meaning of an empty item collection. Do not read the clock earlier or evaluate a condition twice without authority.
 
 If the enclosing operation exists only to calculate eligibility, retain the original expression when it already reads clearly. Do not wrap an obvious condition such as `order.paid` just to introduce another name.
 

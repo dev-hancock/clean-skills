@@ -58,7 +58,7 @@ return orders
 	.ToArray();
 ```
 
-Prefer a named, cohesive transformation for this multi-level projection. The query still selects the source, the handler coordinates retrieval and transformation, and the mapper owns the view representation:
+The nested projection implements a distinct subordinate transformation at a lower level than query orchestration. It MUST be encapsulated. A named feature-local transformation is one compliant choice. The query still selects the source, the handler coordinates retrieval and transformation, and the mapper owns the view representation:
 
 ```csharp
 var orders = await repository.ListAsync(specification, cancellationToken);
@@ -73,15 +73,13 @@ internal static class OrderMapper
 	{
 		var items = order.Items
 			.Where(item => item.IsVisible)
-			.Select(ToView)
+			.Select(item => new ItemView(item.Id, item.Name))
 			.ToArray();
 
-		return new OrderView(order.Id, ToStatus(order.Status), items);
-	}
-
-	private static ItemView ToView(OrderItem item)
-	{
-		return new ItemView(item.Id, item.Name);
+		return new OrderView(
+			order.Id,
+			ToStatus(order.Status),
+			items);
 	}
 
 	private static string ToStatus(OrderStatus status)
@@ -96,7 +94,7 @@ internal static class OrderMapper
 }
 ```
 
-Co-locate the mapper with the query/view feature. It needs no interface or DI registration. A trivial in-memory projection such as `orders.Select(order => order.Id).ToArray()` does not need a mapper. A small local projection may only need a private static method. These are examples of judgement, not a mandated file layout or abstraction.
+Co-locate the mapper with the query/view feature. It needs no interface or DI registration. A trivial in-memory projection such as `orders.Select(order => order.Id).ToArray()` does not need a mapper. A small local projection may only need a private static method. The simple item construction stays inline within its owning projection; status translation owns the external tokens. A mapper class is one choice, not a mandated file layout. The mixed abstraction levels in the original query are a structural violation under these assumptions.
 
 Verify observable view content, status tokens (including the fallback), visible-item filtering, empty collections, ordering and snapshot behaviour against existing requirements. Preserve provider translation for `IQueryable<T>`; these method-group examples are for LINQ to Objects. A separate, authorised contract design may retain typed status in internal views and perform string conversion at an external boundary; that is not part of this refactor.
 

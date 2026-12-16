@@ -53,7 +53,7 @@ Evaluate the resulting implementation as a coherent design, not merely as a coll
 
 ### Functions and orchestration
 
-Inspect the main path and its helpers as a complete implementation, not just the first extracted block. Apply the SLAP assessment in [review standards](review-standards.md#engineering-findings), including visible stages, shared behaviour and the trade-off between clarity and navigation.
+Inspect the main path and its helpers as a complete implementation, not just the first extracted block. Apply the SLAP assessment in [review standards](review-standards.md#engineering-findings), including visible stages, subordinate responsibilities, unnecessary orchestration wrappers and shared behaviour. Demonstrated violations of mandatory abstraction requirements are structural findings, even when the runtime checks pass.
 
 Investigate functions that combine retrieval, policy decisions, substantial transformations, external effects, resource management and recovery details without a clear organisation. Determine whether named operations clarify intent while preserving ownership, ordering and correctness.
 
