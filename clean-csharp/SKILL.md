@@ -5,17 +5,20 @@ description: 'C# and .NET language/platform expertise. Use when implementing, re
 
 # C# and .NET
 
-Use idiomatic, readable C# and correct .NET runtime semantics. This skill provides language and platform expertise, not a project architecture, stack selection, delivery process or second Clean Code standard.
-
 ## Operating rules
 
-Inspect scoped source and relevant project configuration (target framework, language version, nullable settings, `.editorconfig`, analysers, SDK/test runner). Reuse known evidence; do not inspect every manifest by default. C# and .NET implementation MUST apply the mandatory SLAP and DRY rules in Clean Code, KISS, YAGNI and SOLID in Clean Design, and established architectural boundaries; use language and runtime semantics to preserve their guarantees. Preserve authorised behaviour and public contracts. Follow controlling repository conventions, including formatting and tooling; disclose material conflicts. Do not upgrade versions, install packages or introduce a framework to satisfy this guide. A review does not authorise edits or commands with write effects.
+Apply to C# code and relevant .NET tooling. Inspect only the configuration that affects the decision, such as the target framework, nullable context, analyser settings or test runner. Follow controlling repository conventions and fixed contracts. Preserve the agreed architecture and apply SLAP, DRY, SOLID, KISS and YAGNI.
 
-**Required naming and formatting guidance:** For C# structural implementation, refactoring or review (including a complete-class or method assessment), MUST read [coding standards](references/coding-standards.md) before deciding or assessing the structure. Apply Clean Code's required readability and example calibration. Reuse current content already loaded in this agent's context; perceived simplicity and small diffs do not exempt structural work. For a task specifically concerning C# naming or formatting, MUST also load coding standards. If unavailable, disclose the limitation.
+- Choose established .NET capabilities supported by the installed version. Avoid upgrading packages or introducing a dependency for a style preference. Keep data records simple. Give types behaviour when they own real invariants.
+- Validate external input at the trust boundary. Use established Try patterns for ordinary conversion failures. Preserve meaningful error distinctions and required checks at later trust or concurrency boundaries.
+- Use contextual names and descriptive collaborators such as `logger`, `timeProvider` and `cancellationToken`. Prefer `_logger` for a retained instance logger. Keep meaningful distinctions. Avoid extra fields solely to satisfy naming.
+- Keep short lists on one line where readable. For multiline declarations and calls, put each parameter or argument on its own line. Apply consistent vertical layout to multiline initialisers and fluent chains. Group related statements with semantic whitespace.
+- Respect cancellation, asynchronous disposal, resource ownership and the lifetime of scoped services. Follow repository policy for `ConfigureAwait`. Investigate analyser feedback against runtime behaviour and controlling build settings. Avoid mechanical sweeps or suppressions.
+- Verify affected code using the repository's existing SDK, build and test conventions. Preserve required checks. Clearly identify any incompatible toolchain or skipped verification.
 
-Within authorised scope, use accurate contextual names, descriptive collaborators (`logger`, `timeProvider`) and `cancellationToken` where contracts permit; use `_logger` for a retained private instance logger unless a meaningful distinction or controlling convention requires otherwise. Do not create redundant fields merely for naming. When an argument or parameter list is multiline, MUST place each argument or parameter on its own line. Preserve fixed signatures and controlling repository configuration; apply semantic whitespace as defined by Clean Code.
+## Reference material
 
-Use the smallest additional applicable reference:
+For naming or formatting work, use coding standards. For structural work, consult the specific topic below when it affects the change. Reuse current evidence and examples. No automatic cascade into other catalogues.
 
 | Concern | Reference |
 | --- | --- |
@@ -25,13 +28,6 @@ Use the smallest additional applicable reference:
 | CSHARP-* review identifiers and evidence thresholds | [C# review standards](references/review-standards.md) |
 | Concrete language illustrations, only where helpful | [Examples](references/examples.md) |
 
-Do not open all references merely because the project contains C#. In mixed-language repositories, apply C# language rules only to the C# portion; use .NET tooling guidance only where the actual build/test runtime applies. Unsupported API or language features require evidence of compatibility, not guesses.
-
 ## Boundaries
 
-- clean-code owns universal readability, reliability, concurrency, tests and evidence-based verification. Load its required readability and calibration references when applicable; consult other relevant references as needed.
-- clean-design owns responsibility, abstraction and structural design. C# features do not justify creating new abstractions on their own.
-- Repository architecture and applicable separately installed architecture guidance own architectural boundaries and cross-component guarantees.
-- EGM owns implementation and independent review workflows. Follow the active EGM skill, not a second delivery procedure.
-
-These are complementary skills, not mandatory dependencies for every C# question. If one is unavailable, use repository policy and report material limitations. Do not introduce a second workflow or review severity model. Do not select a test library, outcome type, ORM, DI container or messaging framework on behalf of a repository.
+Clean Code owns general readability and evidence. Clean Design owns abstraction decisions. Follow the repository's architecture and active delivery workflow. A review alone does not authorise changes. Report material conflicts or missing evidence.

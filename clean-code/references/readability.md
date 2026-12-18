@@ -41,7 +41,7 @@ A demonstrated responsibility or abstraction-level violation is source evidence 
 
 ## Worked examples
 
-For structural implementation, refactoring and review, the primary skill requires this reference, [successive refinement](examples/successive-refinement.md), [reading flow](examples/reading-flow.md) and [error handling](examples/error-handling.md), together with Clean Design's meaningful-abstraction and unnecessary-abstraction examples. Load these before making or accepting structural decisions; perceived simplicity is not an exemption. For additional expression-specific guidance see [intention-revealing expressions](examples/intention-revealing-expressions.md). Examples calibrate judgement; do not copy their decomposition mechanically.
+Choose an example for the decision at hand. Use [successive refinement](examples/successive-refinement.md) for mixed abstraction levels, [reading flow](examples/reading-flow.md) for obscured orchestration, [error handling](examples/error-handling.md) for tangled failure paths or [intention-revealing expressions](examples/intention-revealing-expressions.md) for unclear expressions. Preserve the underlying rule when a different shape fits the caller better.
 
 ## Duplication
 

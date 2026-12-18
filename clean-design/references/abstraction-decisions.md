@@ -25,11 +25,11 @@ A private helper can encapsulate a subordinate responsibility without multiple c
 
 ## Local state as evidence of responsibility ownership
 
-Qualified families of local variables, mutable outcome flags and intermediate snapshots can reveal several responsibilities interleaved in one operation. Identify which responsibility needs each value and which outcome the caller actually consumes. Where lower-level bookkeeping belongs to a distinct subordinate operation, apply Clean Code's mandatory SLAP, naming and scope requirements: move its implementation state to that owner and expose the necessary outcome. Do not split a cohesive state transition, introduce a result type solely to reduce local count, or discard distinctions needed by the caller. Preserve resource ownership, transaction boundaries and evaluation order. See Clean Code's readability guidance and required reading-flow example.
+Qualified families of local variables, mutable outcome flags and intermediate snapshots can reveal several responsibilities interleaved in one operation. Identify which responsibility needs each value and which outcome the caller actually consumes. Where lower-level bookkeeping belongs to a distinct subordinate operation, apply Clean Code's mandatory SLAP, naming and scope requirements: move its implementation state to that owner and expose the necessary outcome. Do not split a cohesive state transition, introduce a result type solely to reduce local count, or discard distinctions needed by the caller. Preserve resource ownership, transaction boundaries and evaluation order. See Clean Code's readability guidance and, where useful, its reading-flow example.
 
 ## Worked examples
 
-The primary skill requires reading both [meaningful abstraction](examples/meaningful-abstraction.md) and [unnecessary abstraction](examples/unnecessary-abstraction.md) before structural implementation, refactoring or review decisions. Apply Clean Code's required calibration as well. Use the examples for judgement, not a prescribed shape.
+When a proposed boundary is disputed, compare [meaningful abstraction](examples/meaningful-abstraction.md) with [unnecessary abstraction](examples/unnecessary-abstraction.md). Decide which responsibility becomes clearer and which callers benefit. Reuse the examples if already loaded.
 
 ## Decision procedure
 
